@@ -1,0 +1,17 @@
+{
+  "id": "S443",
+  "name": "Рекс",
+  "description": "",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/ea12f7ec957291ed1a6a5c684d1a4087693bc5bf87afca639932cf59a64e832c.webp",
+    "/media/library/dddb6aa30502324374d1861a552af263b536c843bd37ec26a54c64e86b570ed1.webp",
+    "/media/library/08160be2c1abeead8ef7e86ac61967c64b3a439e702a5f951612c0b3819e72f1.webp"
+  ]
+}

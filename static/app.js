@@ -24,8 +24,15 @@
   if(d.status==='home')photo.append(node('span','home-badge','Дома'));
   photo.append(node('span','photo-amount',d.photos.length+' фото'));
   const body=node('div','card-body'),heading=node('div','card-heading'),arrow=node('span','card-arrow','↗');arrow.setAttribute('aria-hidden','true');heading.append(node('h3','',d.name),arrow);body.append(heading);
-  const profile=M.profileLabels(d);if(profile.sex){const sex=node('p','card-sex',profile.sex);sex.id='card-sex-'+d.id;body.append(sex);describedBy.push(sex.id);}
-  const summary=[profile.age,profile.size].filter(Boolean).join(' · ');if(summary){const text=node('p','card-summary',summary);text.id='card-summary-'+d.id;body.append(text);describedBy.push(text.id);}
+  const profile=M.profileLabels(d),traits=[profile.sex,profile.age,profile.size].filter(Boolean);
+  if(traits.length){
+   const summary=node('p','card-summary');summary.id='card-summary-'+d.id;summary.setAttribute('aria-label',traits.join(' · '));
+   for(const trait of traits){
+    const item=node('span','card-trait'),separator=node('span','card-trait-separator','·');separator.setAttribute('aria-hidden','true');
+    item.append(separator,node('span','',trait));item.setAttribute('aria-hidden','true');summary.append(item);
+   }
+   body.append(summary);describedBy.push(summary.id);
+  }
   if(describedBy.length)button.setAttribute('aria-describedby',describedBy.join(' '));
   button.append(photo,body);button.addEventListener('click',()=>openDog(d,button));article.append(button);return article;
  }

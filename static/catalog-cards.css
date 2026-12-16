@@ -8,13 +8,15 @@
 .catalog-layout .card-heading{align-items:flex-start;gap:14px;margin:0 0 16px}
 .catalog-layout .card-heading h3{min-width:0;margin:0;font:700 clamp(26px,2.3vw,34px)/1.15 'Segoe UI',Arial,sans-serif;letter-spacing:-.6px;overflow-wrap:anywhere}
 .catalog-layout .card-heading .card-arrow{flex:none;color:#c34486;font-size:26px;line-height:1.15}
-.catalog-layout .card-sex{margin:0 0 5px;color:var(--ink);font-size:18px;line-height:1.4;overflow-wrap:anywhere}
-.catalog-layout .card-summary{margin:0;color:var(--muted);font-size:18px;line-height:1.4;overflow-wrap:anywhere}
+/* Separators sit in the gaps. Clipping hides the separator before every wrapped row. */
+.catalog-layout .card-summary{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:0;margin:0;overflow:hidden;color:var(--muted);font-size:18px;line-height:1.4}
+.catalog-layout .card-trait{position:relative;flex:none;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.catalog-layout .card-trait-separator{position:absolute;left:-11px;width:6px;text-align:center}
 .catalog-layout .card-feature-badge{position:absolute;z-index:1;top:14px;left:14px;display:flex;align-items:flex-start;gap:8px;width:max-content;max-width:calc(100% - 28px);max-height:calc(100% - 72px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:10px 12px;border-radius:16px;background:#f7e9f1;color:var(--ink);font-size:14px;font-weight:600;line-height:1.35;text-align:left}
 .catalog-layout .card-feature-badge svg{flex:0 0 20px;max-width:none;color:#bd3c7f;margin-top:0}
 .catalog-layout .card-feature-text{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .catalog-layout .photo-amount{z-index:1;right:14px;bottom:14px;padding:6px 12px;font-size:14px;line-height:1.2;background:#584051e6;color:#fff;white-space:nowrap}
 .catalog-layout .home-badge{z-index:1;top:auto;bottom:14px;left:14px;background:#fff6fb;color:var(--plum);font-size:12px;padding:6px 10px;line-height:1.2}
 @media(max-width:1100px){.catalog-layout .dog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.catalog-layout .card-body{padding:22px 22px 25px}}
-@media(max-width:600px){.catalog-layout .dog-grid{grid-template-columns:minmax(0,1fr);gap:22px}.catalog-layout .card-body{padding:24px 24px 27px}.catalog-layout .card-heading h3{font-size:28px}.catalog-layout .card-sex,.catalog-layout .card-summary{font-size:18px}}
+@media(max-width:600px){.catalog-layout .dog-grid{grid-template-columns:minmax(0,1fr);gap:22px}.catalog-layout .card-body{padding:24px 24px 27px}.catalog-layout .card-heading h3{font-size:28px}.catalog-layout .card-summary{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.catalog-layout .dog-card,.catalog-layout .card-photo img{transition:none}.catalog-layout .dog-card:hover,.catalog-layout .dog-card:hover img{transform:none}}

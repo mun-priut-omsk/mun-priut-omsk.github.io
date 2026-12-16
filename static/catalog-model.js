@@ -20,6 +20,15 @@
   return unit.startsWith('мес')?amount/12:amount+months/12;
  }
  function ageGroup(years){return typeof years==='number'&&Number.isFinite(years)&&years>=0?(years<2?'puppy':years<8?'adult':'senior'):null;}
+ function profileLabels(d){
+  const male=d.sex==='male',group=ageGroup(ageYears(d.age));
+  // With unknown sex, adjectives agree with the generic noun «собака»; no sex is inferred.
+  return {
+   sex:{male:'Мальчик',female:'Девочка'}[d.sex]||'',
+   age:(male?{puppy:'Молодой',adult:'Взрослый',senior:'Возрастной'}:{puppy:'Молодая',adult:'Взрослая',senior:'Возрастная'})[group]||'',
+   size:(male?{small:'Небольшой',medium:'Средний',large:'Крупный'}:{small:'Небольшая',medium:'Средняя',large:'Крупная'})[d.size]||''
+  };
+ }
  function matches(d,s,available={age:true,size:true}){
   const named=!unnamed(d);
   if(!(s.tab==='all'||s.tab==='home'&&d.status==='home'||s.tab==='named'&&named&&d.status!=='home'||s.tab==='unnamed'&&!named))return false;
@@ -32,6 +41,6 @@
  }
  const count=f=>(f.sex?1:0)+f.ages.length+f.sizes.length;
  function dogWord(n){const a=Math.abs(n)%100,b=a%10;return a>=11&&a<=14?'собак':b===1?'собаку':b>=2&&b<=4?'собаки':'собак';}
- const api={labels,empty,clean,read,write,search,unnamed,ageYears,ageGroup,matches,count,dogWord};
+ const api={labels,empty,clean,read,write,search,unnamed,ageYears,ageGroup,profileLabels,matches,count,dogWord};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CatalogModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

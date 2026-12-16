@@ -9,14 +9,25 @@
  let dogs=[],shown=state.page*24,current=null,index=0,trigger=null,practiceEnabled=false;
  function findDog(id){return dogs.find(d=>d.id===id||(d.previous_ids||[]).includes(id));}
  function imageURL(path){return new URL(path,base).href;}
+ function featureBadge(text){
+  const badge=node('span','card-feature-badge'),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:'20',height:'20',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
+  for(const data of ['M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z','m12 5.67-2 3.8 4 3-3 3.5 1 5.26']){
+   const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',data);svg.append(path);
+  }
+  badge.append(svg,node('span','card-feature-text',text));return badge;
+ }
  function card(d){
-  const article=node('article','dog-card'),button=node('button','card-open');button.type='button';button.setAttribute('aria-label','Открыть карточку: '+d.name);
+  const article=node('article','dog-card'),button=node('button','card-open'),describedBy=[];button.type='button';button.setAttribute('aria-label','Открыть карточку: '+d.name);
   const photo=node('div','card-photo'),img=node('img');img.src=imageURL(d.photos[0].thumb);img.alt=d.name;img.loading='lazy';img.decoding='async';photo.append(img);
-  if(d.status==='home')photo.append(node('span','home-badge','♡  Дома'));
+  const features=String(d.special_features||'').trim();if(features){const badge=featureBadge(features);badge.id='card-features-'+d.id;photo.append(badge);describedBy.push(badge.id);}
+  if(d.status==='home')photo.append(node('span','home-badge','Дома'));
   photo.append(node('span','photo-amount',d.photos.length+' фото'));
-  const body=node('div','card-body'),heading=node('div','card-heading');heading.append(node('h3','',d.name),node('span','','↗'));body.append(heading,node('p','card-id',d.id));
-  const tags=node('div','card-tags');tags.append(node('span','',d.tag_number?'Бирка '+d.tag_number:'Бирка не указана'));
-  body.append(tags);button.append(photo,body);button.addEventListener('click',()=>openDog(d,button));article.append(button);return article;
+  const body=node('div','card-body'),heading=node('div','card-heading'),arrow=node('span','card-arrow','↗');arrow.setAttribute('aria-hidden','true');heading.append(node('h3','',d.name),arrow);body.append(heading);
+  const profile=M.profileLabels(d);if(profile.sex){const sex=node('p','card-sex',profile.sex);sex.id='card-sex-'+d.id;body.append(sex);describedBy.push(sex.id);}
+  const summary=[profile.age,profile.size].filter(Boolean).join(' · ');if(summary){const text=node('p','card-summary',summary);text.id='card-summary-'+d.id;body.append(text);describedBy.push(text.id);}
+  if(describedBy.length)button.setAttribute('aria-describedby',describedBy.join(' '));
+  button.append(photo,body);button.addEventListener('click',()=>openDog(d,button));article.append(button);return article;
  }
  function filtered(selection=state){
   const list=dogs.filter(d=>M.matches(d,selection));

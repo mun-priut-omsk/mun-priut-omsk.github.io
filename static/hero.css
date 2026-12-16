@@ -54,3 +54,10 @@
  .hero h1 .hero-line{white-space:nowrap}
  .hero h1 .hero-line-last{font-size:inherit;letter-spacing:inherit}
 }
+
+/* Keep the shared header within a 320px viewport, including desktop scrollbars. */
+@media(max-width:360px){
+ .site-header.wrap{gap:8px;padding-inline:14px}
+ .site-header .brand{gap:7px;font-size:11px}
+ .site-header .brand img{width:44px;height:44px}
+}

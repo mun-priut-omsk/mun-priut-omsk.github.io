@@ -2,7 +2,7 @@
 (function(root){
  'use strict';
  const sexes=['male','female'],ages=['puppy','adult','senior'],sizes=['small','medium','large'];
- const labels={male:'Мальчик',female:'Девочка',puppy:'Молодая · до 2 лет',adult:'Взрослая · от 2 до 8 лет',senior:'Пожилая · от 8 лет',small:'Небольшой',medium:'Средний',large:'Крупный'};
+ const labels={male:'Мальчик',female:'Девочка',puppy:'Молодая · до 2 лет',adult:'Взрослая · от 2 до 8 лет',senior:'Возрастная · от 8 лет',small:'Небольшой',medium:'Средний',large:'Крупный'};
  const norm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
  const unnamed=d=>!String(d.name||'').trim()||/^(?:Собака|Серия)(?:\s|$)|^Без\s+клички(?:\s|$)/iu.test(String(d.name).trim());
  const empty=()=>({sex:'',ages:[],sizes:[]});

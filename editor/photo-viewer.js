@@ -1,7 +1,7 @@
 (()=>{'use strict';
  const $=selector=>document.querySelector(selector),dialog=$('#photo-viewer'),image=$('#viewer-image'),viewport=$('#viewer-viewport');
  const status=$('#viewer-status'),original=$('#viewer-original'),zoomLabel=$('#viewer-zoom');
- let photos=[],position=0,name='',trigger=null,scale=1,fitScale=1,ready=false,sequence=0,controller=null,objectURL=null;
+ let photos=[],position=0,name='',trigger=null,removePhoto=null,scale=1,fitScale=1,ready=false,sequence=0,controller=null,objectURL=null;
 
  function cancelRequest(){
   sequence++;controller?.abort();controller=null;
@@ -51,9 +51,10 @@
   load(photos[position],'Версия для сайта',sequence);
  }
  function step(delta){position=(position+delta+photos.length)%photos.length;show();}
- window.EditorPhotoViewer={open(items,index,dogName,source){
+ window.EditorPhotoViewer={open(items,index,dogName,source,onRemove){
   if(!items?.length||!Number.isInteger(index)||index<0||index>=items.length)return;
-  photos=items.slice();position=index;name=dogName;trigger=source;
+  photos=items.slice();position=index;name=dogName;trigger=source;removePhoto=onRemove;
+  $('#viewer-delete').disabled=typeof removePhoto!=='function';
   if(!dialog.open)dialog.showModal();
   document.documentElement.classList.add('photo-viewing');show();$('#viewer-close').focus();
  }};
@@ -63,6 +64,13 @@
  $('#viewer-zoom-in').addEventListener('click',()=>resize(scale*1.5));
  $('#viewer-zoom-out').addEventListener('click',()=>resize(scale/1.5));
  $('#viewer-fit').addEventListener('click',fit);
+ $('#viewer-delete').addEventListener('click',()=>{
+  if(typeof removePhoto!=='function')return;
+  if(!removePhoto(photos[position])){status.textContent='Не удалось убрать фото. Закройте просмотр и дождитесь завершения текущей операции.';return;}
+  photos.splice(position,1);
+  if(!photos.length){dialog.close();return;}
+  position=Math.min(position,photos.length-1);show();
+ });
  image.addEventListener('click',()=>resize(scale>fitScale+.001?fitScale:(fitScale<1?1:2)));
  original.addEventListener('click',async()=>{
   controller?.abort();controller=new AbortController();const ticket=sequence;
@@ -84,7 +92,8 @@
  dialog.addEventListener('close',()=>{
   cancelRequest();ready=false;image.onload=image.onerror=null;image.removeAttribute('src');
   document.documentElement.classList.remove('photo-viewing');
-  if(trigger?.isConnected)trigger.focus();photos=[];
+  const focusTarget=trigger?.isConnected?trigger:($('#photos .photo-preview')||$('#photos'));
+  focusTarget?.focus();photos=[];removePhoto=null;
  });
  dialog.addEventListener('keydown',event=>{
   if(event.key==='Escape'){event.preventDefault();dialog.close();}

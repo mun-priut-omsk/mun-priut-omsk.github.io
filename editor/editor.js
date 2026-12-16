@@ -39,6 +39,14 @@ function reorderPhoto(asset,targetIndex){
  current.photos=photos;changed();renderPhotos();
  $('#photo-status').textContent=targetIndex===0?'Обложка выбрана. Нажмите «Сохранить карточку».':'Порядок изменён. Нажмите «Сохранить карточку».';
 }
+function removePhoto(asset){
+ if(busy||activeJob)return false;
+ const index=current?.photos.indexOf(asset)??-1;
+ if(index<0)return false;
+ current.photos.splice(index,1);selected.delete(asset);changed();renderPhotos();
+ $('#photo-status').textContent=current.photos.length?'Фото убрано из карточки. Оригинал сохранён. Нажмите «Сохранить карточку».':'В карточке не осталось фотографий. Оригиналы сохранены. Добавьте фото перед сохранением или удалите карточку.';
+ return true;
+}
 function clearDrag(){draggedPhoto=null;document.querySelectorAll('.tile.dragging,.tile.drop-target').forEach(tile=>tile.classList.remove('dragging','drop-target'));}
 function updatePhotoSelection(){
  const total=current?.photos.length||0;
@@ -55,12 +63,12 @@ function renderPhotos(){
   label.append(box,document.createTextNode('Фото '+(index+1)));top.append(label);
   if(index===0)top.append(element('span','Обложка','cover-badge'));else top.append(element('span','⠿','drag-handle'));
   const img=document.createElement('img');img.src=asset.replace('/media/','/thumbs/');img.alt=current.name+' — фото '+(index+1);img.loading='lazy';img.draggable=false;img.onerror=()=>{img.onerror=null;img.src=asset;};
-  const preview=element('button',undefined,'photo-preview');preview.type='button';preview.setAttribute('aria-label','Рассмотреть фото '+(index+1));preview.title='Нажмите, чтобы рассмотреть фото';preview.append(img);preview.addEventListener('click',()=>{if(Date.now()<suppressPhotoClickUntil)return;window.EditorPhotoViewer.open(current.photos,index,current.name,preview);});
+  const preview=element('button',undefined,'photo-preview');preview.type='button';preview.setAttribute('aria-label','Рассмотреть фото '+(index+1));preview.title='Нажмите, чтобы рассмотреть фото';preview.append(img);preview.addEventListener('click',()=>{if(Date.now()<suppressPhotoClickUntil)return;const openedCard=current;window.EditorPhotoViewer.open(current.photos,index,current.name,preview,asset=>current===openedCard&&removePhoto(asset));});
   const cover=element('button',index===0?'✓ Обложка':'На обложку','cover-button');cover.type='button';cover.disabled=index===0;cover.setAttribute('aria-label',index===0?'Фото '+(index+1)+' уже на обложке':'Выбрать фото '+(index+1)+' на обложку');cover.addEventListener('click',()=>reorderPhoto(asset,0));
   const tools=element('div',undefined,'tile-tools');
   for(const [title,text,action] of [['Раньше','←',-1],['Позже','→',1],['Убрать из карточки','×',0]]){
    const b=element('button',text);b.type='button';b.setAttribute('aria-label',title+' фото '+(index+1));b.disabled=action===-1&&index===0||action===1&&index===current.photos.length-1;
-   b.addEventListener('click',()=>{if(action===0){current.photos.splice(index,1);selected.delete(asset);changed();renderPhotos();$('#photo-status').textContent='Фото убрано из карточки. Оригинал сохранён. Нажмите «Сохранить карточку».';}else reorderPhoto(asset,index+action);});tools.append(b);
+   b.addEventListener('click',()=>{if(action===0)removePhoto(asset);else reorderPhoto(asset,index+action);});tools.append(b);
   }
   tile.addEventListener('dragstart',event=>{if(busy||activeJob||event.target.closest('input,label,button:not(.photo-preview)')){event.preventDefault();return;}suppressPhotoClickUntil=Date.now()+10000;draggedPhoto=asset;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',asset);tile.classList.add('dragging');});
   tile.addEventListener('dragover',event=>{if(draggedPhoto&&draggedPhoto!==asset){event.preventDefault();event.dataTransfer.dropEffect='move';tile.classList.add('drop-target');}});

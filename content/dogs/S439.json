@@ -1,5 +1,5 @@
 {
-  "id": "Ne9fc49fd600e",
+  "id": "S439",
   "name": "Тихон",
   "description": "",
   "character_description": "",
@@ -17,5 +17,8 @@
     "/media/library/ffa68bb9a3a308d98af6df2825ada16920cd27686cb83b2f4c74c1619766e38e.webp",
     "/media/library/db85bed78637348db3cf96bff5b60e9b169661f35ffdc88367fbe51f0eb129a7.webp",
     "/media/library/9059d6a05f4816584226fd375be3f20e37add24210f16570ea41e2e99a222a5a.webp"
+  ],
+  "previous_ids": [
+    "Ne9fc49fd600e"
   ]
 }

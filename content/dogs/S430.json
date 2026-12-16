@@ -1,5 +1,5 @@
 {
-  "id": "N81e533570089",
+  "id": "S430",
   "name": "Майя",
   "description": "",
   "character_description": "",
@@ -29,5 +29,8 @@
     "/media/library/5f2b620217b783eada14df84289a2ee20510edf747105500e2795307f6504ef2.webp",
     "/media/library/e2e382549eb2de08e9a54dca3aa85b05836edb80402831c3be4c560035a69f9b.webp",
     "/media/library/e3f1ab766bef41070263e5f67eb42d8b2bdb23cd5f206186e815b2f232d2e505.webp"
+  ],
+  "previous_ids": [
+    "N81e533570089"
   ]
 }

@@ -1,5 +1,5 @@
 """Local owner editor. Only optimized copies are published; originals stay private."""
-import base64,hashlib,json,mimetypes,os,secrets,threading,time,uuid,webbrowser
+import base64,hashlib,json,mimetypes,os,re,secrets,threading,time,uuid,webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import quote,urlsplit,unquote
@@ -30,6 +30,14 @@ def commit(paths,message):
   return {'committed':True}
  except (ValueError,TimeoutError) as error:return {'committed':False,'notice':'Файлы сохранены. В GitHub Desktop нужно сначала сделать Commit, затем Push origin. '+str(error)}
 
+def next_card_id():
+ numbers=[]
+ for card in cards():
+  for value in (card['id'],Path(card['_file']).stem):
+   match=re.fullmatch(r'S(\d+)',value)
+   if match:numbers.append(int(match[1]))
+ return 'S'+str(max(numbers,default=0)+1).zfill(2)
+
 def save_card(payload):
  with store.LOCK:
   identifier=payload.get('id');old=find_card(identifier) if identifier else None
@@ -47,11 +55,11 @@ def save_card(payload):
   if not isinstance(colors,list) or any(c not in ['синяя','голубая','красная','оранжевая','светло-оранжевая','жёлтая','зелёная','бежевая','белая'] for c in colors):raise ValueError('Неверный цвет бирки.')
   sex=payload.get('sex',(old or {}).get('sex','unknown'))
   if sex not in ('unknown','male','female'):raise ValueError('Неверный пол.')
-  size=payload.get('size',(old or {}).get('size','unknown'))
+  size=payload.get('size',(old or {}).get('size','medium'))
   if size not in ('unknown','small','medium','large'):raise ValueError('Неверный размер.')
-  age=str(payload.get('age',(old or {}).get('age',''))).strip()
+  age=str(payload.get('age',(old or {}).get('age','4 года'))).strip()
   if len(age)>80:raise ValueError('Укажите возраст длиной до 80 символов.')
-  identifier=identifier or 'N'+uuid.uuid4().hex[:12]
+  identifier=identifier or next_card_id()
   card={k:v for k,v in (old or {}).items() if not k.startswith('_')}
   card.update(id=identifier,name=name,photos=photos,status=status,sex=sex,age=age,size=size,tag_colors=colors,tag_number=str(payload.get('tag_number','')).strip(),description=str(payload.get('description',card.get('description',''))).strip(),character_description=str(payload.get('character_description',card.get('character_description',''))).strip())
   path=ROOT/'content/dogs'/(old['_file'] if old else identifier+'.json');store.atomic_json(path,card)

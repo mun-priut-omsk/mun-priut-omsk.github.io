@@ -1,5 +1,5 @@
 {
-  "id": "N16e372fc0f76",
+  "id": "S425",
   "name": "Гердочка",
   "description": "",
   "character_description": "",
@@ -22,5 +22,8 @@
     "/media/library/d9365d3f06da76a6e8c7f94d07280c41594e8d5406e027665c8edd24a11ad30b.webp",
     "/media/library/284fe7373d2b8fbc6e459bc5e2ca7bdab1e6e31833b234a562ca3808fe183fce.webp",
     "/media/library/b7a5ae70434817eae5f99428fc6208cd4269a42d2bae2098bc214731b6915c0b.webp"
+  ],
+  "previous_ids": [
+    "N16e372fc0f76"
   ]
 }

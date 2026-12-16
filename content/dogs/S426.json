@@ -1,5 +1,5 @@
 {
-  "id": "Nf7d0e87e1a11",
+  "id": "S426",
   "name": "Грант",
   "description": "",
   "character_description": "",
@@ -15,5 +15,8 @@
     "/media/library/af57ff8e91e74085759eb90504890c2374a499b967ae8122567cf807f8132463.webp",
     "/media/library/03bb12cc3f3e1378eb2800b236d76596bed126df3aa28819f4bac39893de720a.webp",
     "/media/library/131b8c974ef136a5fa04d47c829e6e6ab9834924878c3803629d639afbf13169.webp"
+  ],
+  "previous_ids": [
+    "Nf7d0e87e1a11"
   ]
 }

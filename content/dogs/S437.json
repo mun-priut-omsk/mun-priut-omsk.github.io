@@ -1,5 +1,5 @@
 {
-  "id": "N3687aeedb66b",
+  "id": "S437",
   "name": "Степан",
   "description": "",
   "character_description": "",
@@ -16,5 +16,8 @@
     "/media/library/49b6bd217048155c4cc109c5729e1d522d50e49a07003bcbbc4744229a9d39de.webp",
     "/media/library/77f278c5804f6e6d1fe11dc5095f748a362d05add5911c6d9870a2e61ccbcbae.webp",
     "/media/library/e49cf93e9b2bf6f454856c01dac7eca13d335b63acf83ba27f2a64fbaa93dc9e.webp"
+  ],
+  "previous_ids": [
+    "N3687aeedb66b"
   ]
 }

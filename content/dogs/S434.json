@@ -1,5 +1,5 @@
 {
-  "id": "N91f1c9ff5bac",
+  "id": "S434",
   "name": "Пират из палисадника",
   "description": "",
   "character_description": "",
@@ -14,5 +14,8 @@
     "/media/library/5f7886b760e6b4c758306c70ad221a7816f2b5b26b47d8a0d267400f6d69e2a8.webp",
     "/media/library/17ee911c00c8fa5ff47f1b44c2022b96bd6070c327d5b56ef7e0a6ff792c8691.webp",
     "/media/library/06f54dae723dd961c2a70685ba5317486b20bdfcd362a4ad4799a20fbef178a8.webp"
+  ],
+  "previous_ids": [
+    "N91f1c9ff5bac"
   ]
 }

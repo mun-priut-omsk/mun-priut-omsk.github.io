@@ -1,5 +1,5 @@
 {
-  "id": "N41479df18385",
+  "id": "S424",
   "name": "Боря",
   "description": "",
   "character_description": "",
@@ -21,5 +21,8 @@
     "/media/library/c6f02c0a851583008962504a300ed8e70ab5283fa9cf34402860548a72b3d24c.webp",
     "/media/library/ccf2c17c138a39ec0eb48c8a732e00e6eaa8a6a6873ed6bdecef06b92f860448.webp",
     "/media/library/ef765e1c032c5123928c9becdee364c6cd6f1153255c803271a9ead939edf095.webp"
+  ],
+  "previous_ids": [
+    "N41479df18385"
   ]
 }

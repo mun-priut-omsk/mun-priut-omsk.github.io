@@ -24,7 +24,7 @@ def main(production=False,sample=False):
  for file in sorted((ROOT/'content/dogs').glob('*.json')):
   if sample and file.stem not in ['S200','S111','S416','S417','S12','S327']:continue
   dog=json.loads(file.read_text(encoding='utf-8'));dog['id']=str(dog.get('id') or 'N'+hashlib.sha256(file.stem.encode()).hexdigest()[:12])
-  assert re.fullmatch(r'[A-Za-z0-9_-]{1,80}',dog['id']) and dog['id'] not in seen;seen.add(dog['id'])
+  assert re.fullmatch(r'S[0-9]+',dog['id']) and dog['id'] not in seen,'Номер карточки должен быть уникальным и иметь вид S94: '+file.name;seen.add(dog['id'])
   dog['name']=str(dog.get('name') or 'Собака без клички').strip();dog['description']=str(dog.get('description') or '');dog['character_description']=str(dog.get('character_description') or '');dog['sex']=dog.get('sex') or 'unknown';assert dog['sex'] in ['unknown','male','female'];dog['age']=str(dog.get('age') or '').strip();dog['size']=dog.get('size') or 'unknown';assert dog['size'] in ['unknown','small','medium','large'];dog['tag_number']=str(dog.get('tag_number') or '');dog['tag_colors']=list(dog.get('tag_colors') or [])
   assert dog.get('status') in ['unknown','home','shelter'];assert dog.get('photos');pictures=[]
   for path in dog['photos']:
@@ -43,6 +43,12 @@ def main(production=False,sample=False):
     assert (output/thumb).is_file()
    pictures.append(dict(full=full,thumb=thumb))
   dog['photos']=pictures;dogs.append(dog)
+ current_ids={dog['id'] for dog in dogs};previous_ids=set()
+ for dog in dogs:
+  aliases=dog.get('previous_ids',[]);assert isinstance(aliases,list),'Previous card IDs must be a list.'
+  for alias in aliases:
+   assert isinstance(alias,str) and alias and alias not in current_ids and alias not in previous_ids,'Duplicate or invalid previous card ID.'
+   previous_ids.add(alias)
  dogs.sort(key=lambda d:(d['name'].startswith('Собака '),d['name'].casefold().replace('ё','е'),d['id']))
  data=output/'data';data.mkdir(exist_ok=True);payload=dict(dogs=dogs,card_count=len(dogs),photo_count=sum(len(d['photos']) for d in dogs),practice_enabled=not production)
  (data/'dogs.json').write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

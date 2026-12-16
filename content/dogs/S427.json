@@ -1,5 +1,5 @@
 {
-  "id": "Nac2291856696",
+  "id": "S427",
   "name": "Жуля",
   "description": "",
   "character_description": "",
@@ -18,5 +18,8 @@
     "/media/library/ea0c0df7bf4a82fb4f624dd6352af3e899e0f39682347eed53bcf1027471062e.webp",
     "/media/library/f04470ec66e47813ffb32de7e6c92880ce11e96de8677de94de15684a0f4429a.webp",
     "/media/library/5aa342f57c3bbd5194d80d6e677e4d0636b0e949b352f9c937d145d1b275a559.webp"
+  ],
+  "previous_ids": [
+    "Nac2291856696"
   ]
 }

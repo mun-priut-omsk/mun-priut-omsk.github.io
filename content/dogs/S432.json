@@ -1,5 +1,5 @@
 {
-  "id": "N6f6054833773",
+  "id": "S432",
   "name": "Маша-Маняша",
   "description": "",
   "character_description": "",
@@ -14,5 +14,8 @@
     "/media/library/6f5cdb605d52c6d0ce9d13731d0381e6cc09ec8e7518fb914e68854ec2f36d80.webp",
     "/media/library/64a374c21be3a20fb931796c8cc6f8c5c7e644efeec85d720bd85b204f0fd50b.webp",
     "/media/library/7c2c35fcc7075af7a6cc864c495a14397bb1c709c64998b08066eac473ef12ad.webp"
+  ],
+  "previous_ids": [
+    "N6f6054833773"
   ]
 }

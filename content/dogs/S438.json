@@ -1,5 +1,5 @@
 {
-  "id": "Nc5d76564dd25",
+  "id": "S438",
   "name": "Тараз",
   "description": "",
   "character_description": "",
@@ -17,5 +17,8 @@
     "/media/library/083f5a72912142448063ceeab5de8bd0dddfba51fb7af65d83bd710b497b4b5c.webp",
     "/media/library/c3a04428033742bc90ec597dbf0f233cf3ee0da7510fd0f7301f5935c2498a7f.webp",
     "/media/library/ec7793308a690b32dd47031dccfd1a5eff72ef3d754db49f43351eae88973648.webp"
+  ],
+  "previous_ids": [
+    "Nc5d76564dd25"
   ]
 }

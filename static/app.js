@@ -7,6 +7,7 @@
  const M=CatalogModel;
  let state=M.read(location.href),draft=null,searchTimer=null,lockedY=0,restoring=false;
  let dogs=[],shown=state.page*24,current=null,index=0,trigger=null,practiceEnabled=false;
+ function findDog(id){return dogs.find(d=>d.id===id||(d.previous_ids||[]).includes(id));}
  function imageURL(path){return new URL(path,base).href;}
  function card(d){
   const article=node('article','dog-card'),button=node('button','card-open');button.type='button';button.setAttribute('aria-label','Открыть карточку: '+d.name);
@@ -58,7 +59,7 @@
  $('#filters-dialog').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=[...$('#filters-dialog').querySelectorAll('button,input')].filter(n=>!n.disabled);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
  $('#filters-dialog').addEventListener('click',e=>{if(e.target===$('#filters-dialog'))closeFilters();});
  $('#desktop-reset').addEventListener('click',resetProfile);$('#clear-profile').addEventListener('click',resetProfile);
- function restore(){clearTimeout(searchTimer);if($('#filters-dialog').open)closeFilters();state=M.read(location.href);shown=state.page*24;render();const id=new URL(location.href).searchParams.get('dog');if(current&&!id){restoring=true;$('#dog-dialog').close();}if(id){const d=dogs.find(d=>d.id===id);if(d)openDog(d,null);}}
+ function restore(){clearTimeout(searchTimer);if($('#filters-dialog').open)closeFilters();state=M.read(location.href);shown=state.page*24;render();const id=new URL(location.href).searchParams.get('dog');if(current&&!id){restoring=true;$('#dog-dialog').close();}if(id){const d=findDog(id);if(d)openDog(d,null);}}
  window.addEventListener('popstate',restore);
  const headerObserver=new ResizeObserver(()=>{const header=$('.site-header'),fixed=['sticky','fixed'].includes(getComputedStyle(header).position);document.documentElement.style.setProperty('--catalog-top',(fixed?header.offsetHeight+12:12)+'px');});headerObserver.observe($('.site-header'));
  matchMedia('(max-width:900px)').addEventListener('change',e=>{if(!e.matches&&$('#filters-dialog').open)closeFilters();});
@@ -103,6 +104,6 @@
  window.addEventListener('storage',e=>{if(e.key===practiceKey)location.reload();});
  fetch(new URL('data/dogs.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
   dogs=data.dogs;practiceEnabled=data.practice_enabled;mergePractice();if($('#practice-link')) $('#practice-link').hidden=!practiceEnabled;
-  render();const id=new URL(location.href).searchParams.get('dog');if(id){const d=dogs.find(d=>d.id===id);if(d)openDog(d,null);}
+  render();const id=new URL(location.href).searchParams.get('dog');if(id){const d=findDog(id);if(d)openDog(d,null);}
  }).catch(error=>{$('#load-error').hidden=false;$('#result-count').textContent='Каталог недоступен';console.error('Catalog loading failed',error);});
 })();

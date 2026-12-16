@@ -1,5 +1,5 @@
 {
-  "id": "N4778e71c0ff5",
+  "id": "S431",
   "name": "Макс",
   "description": "",
   "character_description": "",
@@ -14,5 +14,8 @@
     "/media/library/90cab1aa589133b398da02afba3750c32c1151309569b86da8bbb45fd69a7489.webp",
     "/media/library/2a6fbea8878168d7b989584604e8ab4c74ed0ea5277cbc28b785f09d3b845c50.webp",
     "/media/library/91f51ac9603ac09403a14066304afebf4669a250bd5c5a30652a22f6bb96477a.webp"
+  ],
+  "previous_ids": [
+    "N4778e71c0ff5"
   ]
 }

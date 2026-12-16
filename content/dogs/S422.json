@@ -1,5 +1,5 @@
 {
-  "id": "N3067de5c1dc3",
+  "id": "S422",
   "name": "Аид",
   "description": "",
   "character_description": "",
@@ -16,5 +16,8 @@
     "/media/library/aebed33cc9a203771ffd1fe7f4e238e3edc77bb51563d74e93df152964ec92ba.webp",
     "/media/library/e01fb374da70fa578593d068be21ee0d58a410a5a803faf15ed30aeabff6e91d.webp",
     "/media/library/d2c5579409efe2ad89f838242fe89997930609158bfb0f71e5feea66314643fe.webp"
+  ],
+  "previous_ids": [
+    "N3067de5c1dc3"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "id": "N22ce7c99d822",
+  "id": "S433",
   "name": "Морис",
   "description": "",
   "character_description": "",
@@ -25,5 +25,8 @@
     "/media/library/06acbd50f3faa3c0853e9ce9f67ad31d475c9322a41fe14de90ce39182475636.webp",
     "/media/library/a340550dfe63ccaf3cafeeb3aef08b9b447e30a77f640574cb5109eeb53fde22.webp",
     "/media/library/ec5ecbda97ec2bd7a1f9f04a2f2c7b32dab7954b1bf22957e8c2fef9d316a15c.webp"
+  ],
+  "previous_ids": [
+    "N22ce7c99d822"
   ]
 }

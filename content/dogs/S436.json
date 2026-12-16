@@ -1,5 +1,5 @@
 {
-  "id": "N54a5226cddcd",
+  "id": "S436",
   "name": "Рыжик",
   "description": "",
   "character_description": "",
@@ -12,5 +12,8 @@
   "photos": [
     "/media/library/6a895dfad471b21ec914abe5633ab690f126cce0201bd7f2db652bf4599661fd.webp",
     "/media/library/d0408fd89fc8b6acbcbc1b2a19461ce6bbf644ec2040ee4ae955f47bcfbb7cef.webp"
+  ],
+  "previous_ids": [
+    "N54a5226cddcd"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "id": "Nd497f07ca6be",
+  "id": "S441",
   "name": "Туман",
   "description": "",
   "character_description": "",
@@ -13,5 +13,8 @@
     "/media/library/9eafa45f8d64e0882e164867adada17fe9e286bbba93aac5acfd58cbfa13d049.webp",
     "/media/library/8cb97478527bdc9916c0e80b463c5ccc8f31aacb34bbb36719241b1880bd05ae.webp",
     "/media/library/fbfded4ad324b1e2d28e46c9da2805f83aac8212dcc8ee726c02537b5ea1e9dc.webp"
+  ],
+  "previous_ids": [
+    "Nd497f07ca6be"
   ]
 }

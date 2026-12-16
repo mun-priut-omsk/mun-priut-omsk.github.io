@@ -1,5 +1,5 @@
 {
-  "id": "N2487f2d50114",
+  "id": "S423",
   "name": "Боб",
   "description": "",
   "character_description": "",
@@ -18,5 +18,8 @@
     "/media/library/be052452f5171db077fc4f2b791f7a038647434b1c00a374cdc6e54786546f8d.webp",
     "/media/library/f81b7a9016fd5a5382aa8414a538d174d6db454046acb7c5af847a4dd8164bed.webp",
     "/media/library/8ba09f31367e87c63358e351eb6ec1a3cc1cf82986af9c071c07c06479a8a0ba.webp"
+  ],
+  "previous_ids": [
+    "N2487f2d50114"
   ]
 }

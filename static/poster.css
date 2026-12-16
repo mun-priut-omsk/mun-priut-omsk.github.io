@@ -31,3 +31,5 @@ h1 .hero-emphasis{color:var(--pink)}
 @media(max-width:390px){.brand{font-size:15px;max-width:220px}.hero-art{height:340px}.main-photo{height:290px}.small-photo{height:160px}.hero-description{font-size:17px}.section-heading h2{font-size:26px}.dog-grid{grid-template-columns:1fr}}
 
 .detail-description{white-space:pre-line}
+
+.detail-special-features{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f7e9f1}.detail-special-features h3{margin:0 0 6px;font-size:16px;color:var(--plum)}.detail-special-features p{margin:0;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}

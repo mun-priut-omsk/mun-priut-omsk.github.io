@@ -59,9 +59,14 @@ def save_card(payload):
   if size not in ('unknown','small','medium','large'):raise ValueError('Неверный размер.')
   age=str(payload.get('age',(old or {}).get('age','4 года'))).strip()
   if len(age)>80:raise ValueError('Укажите возраст длиной до 80 символов.')
+  features=payload.get('special_features',(old or {}).get('special_features',''))
+  if features is None:features=''
+  if not isinstance(features,str):raise ValueError('Особенности должны быть текстом.')
+  features=features.strip()
+  if len(features)>200:raise ValueError('Укажите особенности длиной до 200 символов.')
   identifier=identifier or next_card_id()
   card={k:v for k,v in (old or {}).items() if not k.startswith('_')}
-  card.update(id=identifier,name=name,photos=photos,status=status,sex=sex,age=age,size=size,tag_colors=colors,tag_number=str(payload.get('tag_number','')).strip(),description=str(payload.get('description',card.get('description',''))).strip(),character_description=str(payload.get('character_description',card.get('character_description',''))).strip())
+  card.update(id=identifier,name=name,photos=photos,status=status,sex=sex,age=age,size=size,special_features=features,tag_colors=colors,tag_number=str(payload.get('tag_number','')).strip(),description=str(payload.get('description',card.get('description',''))).strip(),character_description=str(payload.get('character_description',card.get('character_description',''))).strip())
   path=ROOT/'content/dogs'/(old['_file'] if old else identifier+'.json');store.atomic_json(path,card)
   paths=[path]
   for asset in photos:
@@ -154,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
      if not file.is_file() or file.stat().st_size!=entry['bytes']:return self.respond({'error':'Исходный файл не найден или повреждён.'},404)
      return self.file(file)
     if path=='/api/state':
-     index=store.load_index();return self.respond({'description_fields_version':5,'cards':cards(),'originals':len(index['assets']),'site_url':json.loads((ROOT/'settings.json').read_text(encoding='utf-8'))['site_url']})
+     index=store.load_index();return self.respond({'description_fields_version':6,'cards':cards(),'originals':len(index['assets']),'site_url':json.loads((ROOT/'settings.json').read_text(encoding='utf-8'))['site_url']})
     if path.startswith('/api/job/'):return self.respond(JOBS.get(path.rsplit('/',1)[-1],{'state':'error','message':'Задание не найдено.'}))
     return self.respond({'error':'Неизвестная команда.'},404)
    if path.startswith('/download/'):

@@ -32,7 +32,7 @@ def main(production=False,sample=False):
    source=ROOT/'static'/relative;assert source.is_file(),f'Missing photo {path}'
    if not (ROOT/'static'/relative.as_posix().replace('media/','thumbs/',1)).is_file():
     key='u'+hashlib.sha256(source.read_bytes()).hexdigest()[:20];full=f'media/uploads-ready/{key}.webp';thumb=f'thumbs/uploads-ready/{key}.webp';original=ImageOps.exif_transpose(Image.open(source)).convert('RGB')
-    for target,side,quality in [(full,1800,84),(thumb,520,77)]:
+    for target,side,quality in [(full,1400,78),(thumb,520,77)]:
      dest=output/target;dest.parent.mkdir(parents=True,exist_ok=True)
      if not dest.exists():
       image=original.copy();image.thumbnail((side,side),Image.Resampling.LANCZOS);image.save(dest,'WEBP',quality=quality)

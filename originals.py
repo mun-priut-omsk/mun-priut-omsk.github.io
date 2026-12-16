@@ -147,7 +147,7 @@ def import_new_photo(data,filename,root=ROOT,vault=VAULT):
   original.load();image=ImageOps.exif_transpose(original).convert('RGB')
  digest=hashlib.sha256(data).hexdigest();asset=f'media/library/{digest}.webp';index=load_index(vault)
  store_original(data,filename,asset,index,vault);atomic_json(Path(vault)/'index.json',index)
- for relative,side,quality in [(asset,1800,84),(asset.replace('media/','thumbs/',1),520,77)]:
+ for relative,side,quality in [(asset,1400,78),(asset.replace('media/','thumbs/',1),520,77)]:
   path=Path(root)/'static'/relative;path.parent.mkdir(parents=True,exist_ok=True)
   if not path.exists():
    photo=image.copy();photo.thumbnail((side,side),Image.Resampling.LANCZOS);temporary=path.with_suffix('.tmp');photo.save(temporary,'WEBP',quality=quality);os.replace(temporary,path)

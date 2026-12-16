@@ -100,10 +100,11 @@
   fragment.append(document.createTextNode(text.slice(position)));return fragment;
  }
  function openDog(d,source){
-  current=d;index=0;trigger=source;$('#dog-title').textContent=d.name;$('#dog-id').textContent='Карточка '+d.id;$('#detail-description').replaceChildren(renderCharacterDescription(d.character_description));$('#detail-description').hidden=!String(d.character_description||'').trim();const features=String(d.special_features||'').trim();$('#detail-special-features-text').textContent=features;$('#detail-special-features').hidden=!features;$('#copy-status').textContent='';
+  current=d;index=0;trigger=source;$('#dog-title').textContent=d.name;$('#dog-id').textContent='Карточка '+d.id;$('#detail-description').replaceChildren(renderCharacterDescription(d.character_description));$('#detail-description').hidden=!String(d.character_description||'').trim();$('#copy-status').textContent='';
   const tags=$('#detail-tags');tags.replaceChildren();if(d.status==='home')tags.append(node('span','detail-tag','♡ Дома'));else if(d.status==='shelter')tags.append(node('span','detail-tag','В приюте'));
   if(d.tag_number)tags.append(node('span','detail-tag','Бирка №'+d.tag_number));
   appendProfileTags(tags,d);
+  const features=String(d.special_features||'').trim();if(features)tags.append(node('span','detail-tag detail-feature',features));
   const thumbnails=$('#thumbnails');thumbnails.replaceChildren(...d.photos.map((p,i)=>{const b=node('button','thumbnail'),im=node('img');b.type='button';b.setAttribute('aria-label','Показать фото '+(i+1));im.src=imageURL(p.thumb);im.alt='';im.loading='lazy';b.append(im);b.addEventListener('click',()=>{index=i;setPhoto();});return b;}));setPhoto();
   const url=new URL(location.href);url.searchParams.set('dog',d.id);history.replaceState(null,'',url);if(!$('#dog-dialog').open)$('#dog-dialog').showModal();document.body.classList.add('dialog-open');$('#close-dialog').focus();
  }

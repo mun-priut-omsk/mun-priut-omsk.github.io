@@ -32,4 +32,4 @@ h1 .hero-emphasis{color:var(--pink)}
 
 .detail-description{white-space:pre-line}
 
-.detail-special-features{margin:18px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#f7e9f1}.detail-special-features h3{margin:0 0 6px;font-size:16px;color:var(--plum)}.detail-special-features p{margin:0;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.detail-feature{max-width:100%;min-width:0;white-space:pre-line;overflow-wrap:anywhere}

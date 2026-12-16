@@ -2,7 +2,7 @@
 import base64,hashlib,json,mimetypes,os,re,secrets,threading,time,uuid,webbrowser
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import quote,urlsplit,unquote
+from urllib.parse import quote,urlsplit,unquote,parse_qs
 import originals as store
 
 ROOT=store.ROOT
@@ -146,6 +146,13 @@ class Handler(BaseHTTPRequestHandler):
    if path=='/health':return self.respond({'app':'dog-catalog-editor','root':hashlib.sha256(str(ROOT).encode()).hexdigest()})
    if path.startswith('/api/'):
     if not self.authorized():return self.respond({'error':'Обновите страницу редактора.'},403)
+    if path=='/api/photo-original':
+     asset=store.asset_key(parse_qs(urlsplit(self.path).query).get('asset',[''])[0]);entry=store.load_index()['assets'].get(asset)
+     if not entry:return self.respond({'error':'Оригинал не привязан к этой фотографии.'},404)
+     file=(store.VAULT/entry['file']).resolve()
+     if not file.is_relative_to((store.VAULT/'objects').resolve()):return self.respond({'error':'Неверный путь оригинала.'},403)
+     if not file.is_file() or file.stat().st_size!=entry['bytes']:return self.respond({'error':'Исходный файл не найден или повреждён.'},404)
+     return self.file(file)
     if path=='/api/state':
      index=store.load_index();return self.respond({'description_fields_version':5,'cards':cards(),'originals':len(index['assets']),'site_url':json.loads((ROOT/'settings.json').read_text(encoding='utf-8'))['site_url']})
     if path.startswith('/api/job/'):return self.respond(JOBS.get(path.rsplit('/',1)[-1],{'state':'error','message':'Задание не найдено.'}))
@@ -160,7 +167,7 @@ class Handler(BaseHTTPRequestHandler):
     file=(ROOT/'static'/path.lstrip('/')).resolve()
     if not file.is_relative_to((ROOT/'static').resolve()):return self.respond({'error':'Неверный путь.'},403)
     return self.file(file)
-   if path in ('/editor.js','/editor.css'):return self.file(ROOT/'editor'/path.lstrip('/'))
+   if path in ('/editor.js','/editor.css','/photo-viewer.js'):return self.file(ROOT/'editor'/path.lstrip('/'))
    if path=='/':
     data=(ROOT/'editor/index.html').read_text(encoding='utf-8').replace('__EDITOR_TOKEN__',TOKEN).encode();self.send_response(200);self.send_header('Content-Type','text/html; charset=utf-8');self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
    return self.respond({'error':'Страница не найдена.'},404)

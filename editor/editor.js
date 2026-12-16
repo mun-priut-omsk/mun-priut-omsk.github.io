@@ -27,7 +27,7 @@ function discard(){return !dirty||confirm('В форме есть несохра
 function options(){const q=norm($('#search').value),picker=$('#picker');picker.replaceChildren();all.filter(d=>norm([d.name,d.id,d.tag_number].join(' ')).includes(q)).forEach(d=>{const option=element('option',d.name+' · '+d.id);option.value=d.id;picker.append(option);});if(current?.id)picker.value=current.id;}
 async function refresh(id){const state=await api('/api/state');if(state.description_fields_version!==5){message('Запущена старая версия редактора. Нажмите «Завершить работу редактора», затем снова запустите «Редактор собак.cmd».');return;}all=state.cards.sort((a,b)=>a.name.localeCompare(b.name,'ru'));$('#original-count').textContent=state.originals+' фото связаны с оригиналами';if(/^https:\/\//.test(state.site_url))$('#public-site').href=state.site_url;options();choose(all.find(d=>d.id===id)||all[0]);}
 function choose(card){current=card?JSON.parse(JSON.stringify(card)):{name:'',description:'',character_description:'',sex:'unknown',age:'4 года',size:'medium',tag_number:'',tag_colors:[],status:'unknown',photos:[]};selected.clear();clearDrag();$('#photo-status').textContent='';dirty=false;$('#dirty-note').textContent='';$('#card-id').textContent=current.id?'Карточка '+current.id:'Новая карточка';$('#card-title').textContent=current.name||'Новая собака';$('#delete-card').disabled=!current.id;$('#name').value=current.name;$('#tag').value=current.tag_number;$('#status').value=current.status;$('#sex').value=current.sex||'unknown';$('#age').value=current.age||'';$('#size').value=current.size||'unknown';$('#description').value=current.description;$('#character-description').value=current.character_description||'';$('.service-description').open=false;document.querySelectorAll('[name="color"]').forEach(n=>n.checked=current.tag_colors.includes(n.value));$('#picker').value=current.id||'';$('#target').replaceChildren(element('option','Выберите собаку…'));$('#target').firstChild.value='';all.filter(d=>d.id!==current.id).forEach(d=>{const o=element('option',d.name+' · '+d.id);o.value=d.id;$('#target').append(o);});renderPhotos();}
-let draggedPhoto=null;
+let draggedPhoto=null,suppressPhotoClickUntil=0;
 function reorderedPhotos(photos,asset,targetIndex){
  const from=photos.indexOf(asset);
  if(from<0||!Number.isInteger(targetIndex)||targetIndex<0||targetIndex>=photos.length||from===targetIndex)return photos;
@@ -55,17 +55,18 @@ function renderPhotos(){
   label.append(box,document.createTextNode('Фото '+(index+1)));top.append(label);
   if(index===0)top.append(element('span','Обложка','cover-badge'));else top.append(element('span','⠿','drag-handle'));
   const img=document.createElement('img');img.src=asset.replace('/media/','/thumbs/');img.alt=current.name+' — фото '+(index+1);img.loading='lazy';img.draggable=false;img.onerror=()=>{img.onerror=null;img.src=asset;};
+  const preview=element('button',undefined,'photo-preview');preview.type='button';preview.setAttribute('aria-label','Рассмотреть фото '+(index+1));preview.title='Нажмите, чтобы рассмотреть фото';preview.append(img);preview.addEventListener('click',()=>{if(Date.now()<suppressPhotoClickUntil)return;window.EditorPhotoViewer.open(current.photos,index,current.name,preview);});
   const cover=element('button',index===0?'✓ Обложка':'На обложку','cover-button');cover.type='button';cover.disabled=index===0;cover.setAttribute('aria-label',index===0?'Фото '+(index+1)+' уже на обложке':'Выбрать фото '+(index+1)+' на обложку');cover.addEventListener('click',()=>reorderPhoto(asset,0));
   const tools=element('div',undefined,'tile-tools');
   for(const [title,text,action] of [['Раньше','←',-1],['Позже','→',1],['Убрать из карточки','×',0]]){
    const b=element('button',text);b.type='button';b.setAttribute('aria-label',title+' фото '+(index+1));b.disabled=action===-1&&index===0||action===1&&index===current.photos.length-1;
    b.addEventListener('click',()=>{if(action===0){current.photos.splice(index,1);selected.delete(asset);changed();renderPhotos();$('#photo-status').textContent='Фото убрано из карточки. Оригинал сохранён. Нажмите «Сохранить карточку».';}else reorderPhoto(asset,index+action);});tools.append(b);
   }
-  tile.addEventListener('dragstart',event=>{if(busy||activeJob||event.target.closest('button,input,label')){event.preventDefault();return;}draggedPhoto=asset;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',asset);tile.classList.add('dragging');});
+  tile.addEventListener('dragstart',event=>{if(busy||activeJob||event.target.closest('input,label,button:not(.photo-preview)')){event.preventDefault();return;}suppressPhotoClickUntil=Date.now()+10000;draggedPhoto=asset;event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('text/plain',asset);tile.classList.add('dragging');});
   tile.addEventListener('dragover',event=>{if(draggedPhoto&&draggedPhoto!==asset){event.preventDefault();event.dataTransfer.dropEffect='move';tile.classList.add('drop-target');}});
   tile.addEventListener('dragleave',event=>{if(!tile.contains(event.relatedTarget))tile.classList.remove('drop-target');});
   tile.addEventListener('drop',event=>{if(!draggedPhoto)return;event.preventDefault();const source=draggedPhoto;clearDrag();reorderPhoto(source,current.photos.indexOf(asset));});
-  tile.addEventListener('dragend',clearDrag);tile.append(top,img,cover,tools);grid.append(tile);
+  tile.addEventListener('dragend',()=>{suppressPhotoClickUntil=Date.now()+250;clearDrag();});tile.append(top,preview,cover,tools);grid.append(tile);
  });
  updatePhotoSelection();
 }

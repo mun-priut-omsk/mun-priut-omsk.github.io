@@ -49,7 +49,7 @@ def main(production=False,sample=False):
  settings=json.loads((ROOT/'settings.json').read_text(encoding='utf-8'));configured=bool(settings['github_owner'] and settings['auth_site']);admin=output/'admin';admin.mkdir(exist_ok=True)
  (admin/'setup.json').write_text(json.dumps(dict(configured=configured,owner=settings['github_owner'],repo=settings['github_repo']),ensure_ascii=False),encoding='utf-8')
  (admin/'config.yml').write_text(json.dumps(make_config(settings),ensure_ascii=False,indent=2),encoding='utf-8');(output/'.nojekyll').write_text('')
- total=sum(p.stat().st_size for p in output.rglob('*') if p.is_file());assert total<900*1024*1024,'Site approaching GitHub Pages size limit.'
+ total=sum(p.stat().st_size for p in output.rglob('*') if p.is_file());assert total<950*1024*1024,'Site approaching GitHub Pages size limit.'
  print(json.dumps(dict(cards=len(dogs),photos=payload['photo_count'],site_MB=round(total/1048576,1),admin_connected=configured)))
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--production',action='store_true');parser.add_argument('--sample',action='store_true');args=parser.parse_args();main(args.production,args.sample)

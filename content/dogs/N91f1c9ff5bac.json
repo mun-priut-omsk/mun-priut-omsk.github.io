@@ -1,0 +1,18 @@
+{
+  "id": "N91f1c9ff5bac",
+  "name": "Пират из палисадника",
+  "description": "",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/a414b6e889b1fd4b569559941703a5b1ba82a8593c6ccddaf58549ed4087fcef.webp",
+    "/media/library/5f7886b760e6b4c758306c70ad221a7816f2b5b26b47d8a0d267400f6d69e2a8.webp",
+    "/media/library/17ee911c00c8fa5ff47f1b44c2022b96bd6070c327d5b56ef7e0a6ff792c8691.webp",
+    "/media/library/06f54dae723dd961c2a70685ba5317486b20bdfcd362a4ad4799a20fbef178a8.webp"
+  ]
+}

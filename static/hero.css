@@ -61,3 +61,6 @@
  .site-header .brand{gap:7px;font-size:11px}
  .site-header .brand img{width:44px;height:44px}
 }
+
+/* Mobile navigation stays available while the page scrolls. */
+@media(max-width:900px){.site-header.wrap{position:sticky;top:0;z-index:30}html{scroll-padding-top:112px}}

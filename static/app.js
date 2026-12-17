@@ -57,7 +57,7 @@
   $('#clear-profile').hidden=!M.count(state);
  }
  function persist(){clearTimeout(searchTimer);const url=M.write(location.href,state);if(url.href!==location.href)history.pushState(null,'',url);}
- function showResults(){const target=$('#results-start'),rect=target.getBoundingClientRect(),top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--catalog-top'))||16;const offset=top+(matchMedia('(max-width:900px)').matches?$('#open-filters').parentElement.offsetHeight:0)+12;if(rect.top<offset||rect.top>innerHeight-80)window.scrollBy({top:rect.top-offset,behavior:'auto'});}
+ function showResults(){const target=$('#results-start'),rect=target.getBoundingClientRect(),top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--catalog-top'))||16;const offset=top+12;if(rect.top<offset||rect.top>innerHeight-80)window.scrollBy({top:rect.top-offset,behavior:'auto'});}
  function apply(){state.page=1;shown=24;persist();render();showResults();}
  function resetProfile(){Object.assign(state,M.empty());apply();}
  function makeFields(container,prefix){

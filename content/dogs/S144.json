@@ -8,7 +8,6 @@
   ],
   "status": "unknown",
   "photos": [
-    "/media/S144/p04960.webp",
     "/media/S144/p06146.webp",
     "/media/S144/p03169.webp",
     "/media/S144/p03150.webp",
@@ -20,11 +19,12 @@
     "/media/S144/p03172.webp",
     "/media/S144/p03173.webp",
     "/media/S144/p03174.webp",
-    "/media/S144/p04958.webp",
     "/media/S144/p06145.webp",
     "/media/library/2b3f50260c9a9a777d80f4149089eb206b3f63c2fb5c58c480006db1cefd6724.webp"
   ],
   "character_description": "",
   "sex": "unknown",
-  "age": ""
+  "age": "",
+  "special_features": "",
+  "size": "unknown"
 }

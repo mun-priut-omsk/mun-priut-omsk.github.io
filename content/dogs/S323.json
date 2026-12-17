@@ -19,5 +19,10 @@
   "sex": "male",
   "age": "3 года",
   "size": "large",
-  "special_features": "Нужен кинолог"
+  "special_features": "Нужен кинолог",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

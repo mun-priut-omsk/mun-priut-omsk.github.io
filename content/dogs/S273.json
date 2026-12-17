@@ -17,5 +17,8 @@
   "sex": "male",
   "age": "6 лет",
   "special_features": "",
-  "size": "large"
+  "size": "large",
+  "search_coat_colors": [
+    "рыжий"
+  ]
 }

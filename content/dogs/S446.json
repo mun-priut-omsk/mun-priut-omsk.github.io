@@ -14,5 +14,11 @@
   "status": "unknown",
   "photos": [
     "/media/library/3ccdeca7c4532cb262db63c99852cb9054a960acc5b09d699481bf47a527fc43.webp"
+  ],
+  "search_coat_colors": [
+    "чёрный",
+    "белый",
+    "рыжий",
+    "трёхцветный"
   ]
 }

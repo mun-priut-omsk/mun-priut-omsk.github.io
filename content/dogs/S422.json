@@ -19,5 +19,9 @@
   "previous_ids": [
     "N3067de5c1dc3"
   ],
-  "special_features": "Нужен кинолог и лечение"
+  "special_features": "Нужен кинолог и лечение",
+  "search_coat_colors": [
+    "белый",
+    "серый"
+  ]
 }

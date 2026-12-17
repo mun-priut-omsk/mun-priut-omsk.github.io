@@ -21,5 +21,9 @@
   "sex": "male",
   "age": "7 лет",
   "size": "small",
-  "special_features": "Нужно лечение"
+  "special_features": "Нужно лечение",
+  "search_coat_colors": [
+    "чёрный",
+    "белый"
+  ]
 }

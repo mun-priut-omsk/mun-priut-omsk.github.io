@@ -21,5 +21,10 @@
   "sex": "female",
   "age": "2 года",
   "size": "large",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

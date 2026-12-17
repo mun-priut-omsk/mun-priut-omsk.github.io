@@ -18,5 +18,10 @@
   "previous_ids": [
     "N4778e71c0ff5"
   ],
-  "special_features": "Единственным питомцем"
+  "special_features": "Единственным питомцем",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

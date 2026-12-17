@@ -29,5 +29,9 @@
   "sex": "female",
   "age": "6 лет",
   "size": "medium",
-  "special_features": "Нет глазика"
+  "special_features": "Нет глазика",
+  "search_coat_colors": [
+    "чёрный",
+    "коричневый"
+  ]
 }

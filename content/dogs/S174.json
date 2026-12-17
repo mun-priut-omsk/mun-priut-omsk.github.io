@@ -12,5 +12,9 @@
   ],
   "character_description": "",
   "sex": "unknown",
-  "age": ""
+  "age": "",
+  "search_coat_colors": [
+    "рыжий",
+    "серый"
+  ]
 }

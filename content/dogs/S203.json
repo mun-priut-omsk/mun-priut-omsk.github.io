@@ -17,5 +17,8 @@
   "sex": "female",
   "age": "4 года",
   "size": "large",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "чёрный"
+  ]
 }

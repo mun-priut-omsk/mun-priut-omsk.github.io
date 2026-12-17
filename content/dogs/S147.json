@@ -27,5 +27,8 @@
   "sex": "female",
   "age": "3 года",
   "size": "small",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "коричневый"
+  ]
 }

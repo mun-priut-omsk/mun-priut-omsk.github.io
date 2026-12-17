@@ -20,5 +20,8 @@
   "sex": "unknown",
   "age": "4 года",
   "size": "medium",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "палевый"
+  ]
 }

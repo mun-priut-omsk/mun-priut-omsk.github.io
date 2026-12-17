@@ -26,5 +26,10 @@
   "sex": "unknown",
   "age": "",
   "special_features": "",
-  "size": "unknown"
+  "size": "unknown",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

@@ -42,5 +42,8 @@
   "sex": "male",
   "age": "2 года",
   "size": "medium",
-  "special_features": "Деформация лапы"
+  "special_features": "Деформация лапы",
+  "search_coat_colors": [
+    "белый"
+  ]
 }

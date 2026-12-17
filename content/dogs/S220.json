@@ -17,5 +17,8 @@
   "sex": "male",
   "age": "4 года",
   "size": "small",
-  "special_features": "Без животных и детей"
+  "special_features": "Без животных и детей",
+  "search_coat_colors": [
+    "рыжий"
+  ]
 }

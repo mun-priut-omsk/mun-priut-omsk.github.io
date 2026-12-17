@@ -29,5 +29,8 @@
   "character_description": "",
   "sex": "male",
   "age": "4 года",
-  "size": "medium"
+  "size": "medium",
+  "search_coat_colors": [
+    "рыжий"
+  ]
 }

@@ -63,5 +63,8 @@
   "sex": "male",
   "age": "8 лет",
   "size": "large",
-  "special_features": "Хронический отит"
+  "special_features": "Хронический отит",
+  "search_coat_colors": [
+    "рыжий"
+  ]
 }

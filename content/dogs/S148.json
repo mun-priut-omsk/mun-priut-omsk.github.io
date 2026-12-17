@@ -58,5 +58,9 @@
   "sex": "male",
   "age": "4 года",
   "size": "medium",
-  "special_features": "Гастродиета"
+  "special_features": "Гастродиета",
+  "search_coat_colors": [
+    "чёрный",
+    "белый"
+  ]
 }

@@ -42,5 +42,9 @@
   "sex": "male",
   "age": "8 лет",
   "size": "medium",
-  "special_features": "Спецпитание"
+  "special_features": "Спецпитание",
+  "search_coat_colors": [
+    "серый",
+    "палевый"
+  ]
 }

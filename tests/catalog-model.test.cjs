@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const M=require('../static/catalog-model.js');
 const base=()=>({...M.read('https://example.org/'),tab:'all'});
-const dog=(changes={})=>({id:'S1',name:'Граф',sex:'male',age:'4 года',status:'shelter',description:'Чёрная шерсть',tag_number:'1234',tag_colors:[],...changes});
+const dog=(changes={})=>({id:'S1',name:'Граф',sex:'male',age:'4 года',status:'shelter',description:'Чёрная шерсть',tag_number:'1234',tag_colors:[],search_coat_colors:['чёрный'],...changes});
 assert(M.matches(dog(),base()));
 assert(M.matches(dog(),{...base(),sex:'male'}));
 assert(!M.matches(dog(),{...base(),sex:'female'}));

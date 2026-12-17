@@ -53,5 +53,8 @@
   "sex": "female",
   "age": "6 лет",
   "size": "medium",
-  "special_features": "Деформация лапок"
+  "special_features": "Деформация лапок",
+  "search_coat_colors": [
+    "палевый"
+  ]
 }

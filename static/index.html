@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#9f476d"><title>Собаки омского муниципального приюта</title>
   <link rel="stylesheet" href="style.css?v=20261016-soft1"><link rel="stylesheet" href="poster.css?v=20261217-profile-actions">
   <link rel="stylesheet" href="catalog-filters.css?v=20261217-static-toolbar">
-<link rel="stylesheet" href="catalog-cards.css?v=20261217-traits-16"><script defer src="catalog-model.js?v=20261216-card-traits-2"></script><script defer src="app.js?v=20261217-profile-actions"></script>
+<link rel="stylesheet" href="catalog-cards.css?v=20261217-traits-16"><script defer src="catalog-model.js?v=20261217-coat-search"></script><script defer src="app.js?v=20261217-coat-search"></script>
 <link rel="stylesheet" href="hero.css?v=20261217-mobile-sticky-header">
 <link rel="icon" href="favicon.ico?v=20261216-paw-heart" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=20261216-paw-heart">
@@ -29,7 +29,7 @@
  <div class="catalog-layout">
  <aside class="filter-sidebar" aria-label="Подобрать друга"><div class="filter-panel"><div class="filter-panel-heading"><h3>Подобрать друга</h3><button type="button" class="text-reset" id="desktop-reset">Сбросить</button></div><div id="desktop-fields"></div></div></aside>
  <div class="catalog-results">
- <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Поиск среди собак с кличками</span><input id="search" type="search" placeholder="Кличка, номер бирки или примета…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+ <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Поиск по кличке, номеру, приметам или окрасу</span><input id="search" type="search" placeholder="Кличка, приметы, окрас…" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
  <div class="filters" role="group" aria-label="Раздел каталога"><button type="button" class="filter" data-filter="all" aria-pressed="false">Все собаки</button><button type="button" class="filter active" data-filter="named" aria-pressed="true" title="Собаки с кличками, которые ещё не дома">С кличками</button><button type="button" class="filter" data-filter="unnamed" aria-pressed="false">Без кличек</button><button type="button" class="filter" data-filter="home" aria-pressed="false">Уже дома ♡</button></div>
  <div class="catalog-toolbar"><button type="button" id="open-filters" class="open-filters" aria-haspopup="dialog" aria-controls="filters-dialog">Фильтры</button><label class="sort-label"><span class="sr-only">Порядок карточек</span><select id="sort"><option value="name">По кличке (А–Я)</option><option value="id">По номеру карточки</option><option value="newest">Сначала новые</option></select></label></div>
  <div id="results-start" class="results-summary"><div id="active-filters" aria-label="Выбранные параметры"></div><p id="result-count" role="status" aria-live="polite">Загружаем каталог…</p><button type="button" id="clear-profile" class="text-reset" hidden>Сбросить фильтры</button></div>

@@ -59,5 +59,10 @@
   "sex": "male",
   "age": "5 лет",
   "size": "medium",
-  "special_features": "Хромает"
+  "special_features": "Хромает",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

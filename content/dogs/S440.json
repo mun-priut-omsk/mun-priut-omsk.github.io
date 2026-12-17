@@ -20,5 +20,10 @@
   "previous_ids": [
     "Ncdf11a01960a"
   ],
-  "special_features": "Не видит"
+  "special_features": "Не видит",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

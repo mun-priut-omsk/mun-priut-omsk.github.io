@@ -27,5 +27,8 @@
   "sex": "female",
   "age": "1 год",
   "special_features": "",
-  "size": "medium"
+  "size": "medium",
+  "search_coat_colors": [
+    "белый"
+  ]
 }

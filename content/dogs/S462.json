@@ -13,5 +13,11 @@
   "photos": [
     "/media/library/4f9158c140402c86ba814662edbfdd73585920789572d7bfaf8e285ae006d530.webp",
     "/media/library/05c26b858898d2828d9759c6101ae1388c1beed65b644a6f27a39ca98c42ab5a.webp"
+  ],
+  "search_coat_colors": [
+    "чёрный",
+    "белый",
+    "рыжий",
+    "трёхцветный"
   ]
 }

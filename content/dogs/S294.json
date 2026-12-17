@@ -52,5 +52,9 @@
   "sex": "male",
   "age": "4 года",
   "size": "large",
-  "special_features": "Эпилепсия"
+  "special_features": "Эпилепсия",
+  "search_coat_colors": [
+    "чёрный",
+    "белый"
+  ]
 }

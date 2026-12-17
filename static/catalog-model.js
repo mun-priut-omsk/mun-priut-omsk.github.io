@@ -9,7 +9,27 @@
  const clean=f=>({sex:sexes.includes(f.sex)?f.sex:'',ages:ages.filter(v=>(f.ages||[]).includes(v)),sizes:sizes.filter(v=>(f.sizes||[]).includes(v))});
  function read(url){const p=new URL(url).searchParams;return {q:p.get('q')||'',tab:['all','named','unnamed','home'].includes(p.get('tab'))?p.get('tab'):'named',sort:['name','id','newest'].includes(p.get('sort'))?p.get('sort'):'name',page:Math.min(10000,Math.max(1,Math.floor(Number(p.get('page')))||1)),...clean({sex:p.get('sex'),ages:(p.get('age')||'').split(','),sizes:(p.get('size')||'').split(',')})};}
  function write(url,s){const u=new URL(url);for(const k of ['q','tab','sort','sex','age','size','page'])u.searchParams.delete(k);if(s.q)u.searchParams.set('q',s.q);if(s.tab!=='named')u.searchParams.set('tab',s.tab);if(s.sort!=='name')u.searchParams.set('sort',s.sort);if(s.sex)u.searchParams.set('sex',s.sex);if(s.ages.length)u.searchParams.set('age',s.ages.join(','));if(s.sizes.length)u.searchParams.set('size',s.sizes.join(','));if(s.page>1)u.searchParams.set('page',s.page);return u;}
- function search(d,q){const terms=norm(q).match(/[\p{L}\p{N}]+/gu)||[];if(!terms.length)return true;if(unnamed(d))return false;const words=norm([d.id,d.name,d.character_description,d.description,d.tag_number,...(d.tag_colors||[])].join(' ')).match(/[\p{L}\p{N}]+/gu)||[];return terms.every(t=>words.some(w=>w.startsWith(t)));}
+ const tokens=value=>norm(value).match(/[\p{L}\p{N}]+/gu)||[];
+ let coatRules=[];
+ function configureCoatDictionary(dictionary){
+  coatRules=dictionary.flatMap(entry=>[entry.value,...entry.forms].map(form=>({words:tokens(form),value:entry.value}))).sort((a,b)=>b.words.length-a.words.length);
+ }
+ function parseCoatQuery(query){
+  const words=tokens(query),colors=new Set(),terms=[];
+  for(let i=0;i<words.length;){
+   const rule=coatRules.find(rule=>rule.words.every((word,j)=>words[i+j]===word));
+   if(rule){colors.add(rule.value);i+=rule.words.length;}else terms.push(words[i++]);
+  }
+  return {colors:[...colors],terms};
+ }
+ function search(d,q){
+  const {colors,terms}=parseCoatQuery(q),saved=new Set((Array.isArray(d.search_coat_colors)?d.search_coat_colors:[]).filter(v=>typeof v==='string').map(norm));
+  if(!colors.every(color=>saved.has(norm(color))))return false;
+  if(!terms.length)return true;
+  if(unnamed(d))return false;
+  const words=tokens([d.id,d.name,d.character_description,d.description,d.tag_number,...(d.tag_colors||[])].join(' '));
+  return terms.every(t=>words.some(w=>w.startsWith(t)));
+ }
  function ageYears(value){
   if(typeof value==='number')return Number.isFinite(value)&&value>=0?value:null;
   const text=norm(value).trim().replace(/^(?:около|примерно|~)\s*/, '');
@@ -41,6 +61,6 @@
  }
  const count=f=>(f.sex?1:0)+f.ages.length+f.sizes.length;
  function dogWord(n){const a=Math.abs(n)%100,b=a%10;return a>=11&&a<=14?'собак':b===1?'собаку':b>=2&&b<=4?'собаки':'собак';}
- const api={labels,empty,clean,read,write,search,unnamed,ageYears,ageGroup,profileLabels,matches,count,dogWord};
- if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.CatalogModel=api;
+ const api={labels,empty,clean,read,write,search,parseCoatQuery,configureCoatDictionary,unnamed,ageYears,ageGroup,profileLabels,matches,count,dogWord};
+ if(typeof module!=='undefined'&&module.exports){configureCoatDictionary(require('./coat-colors.json'));module.exports=api;}else root.CatalogModel=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

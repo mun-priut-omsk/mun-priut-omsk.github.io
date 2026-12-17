@@ -13,5 +13,9 @@
   "photos": [
     "/media/library/112e7be32d18023d4b15aa78cd3df54a2b8a0d9b7d869d7bdcbad95dae88cd72.webp",
     "/media/library/61d27f6bdac15c4fda8d75a07708313b6c11a691e071dc2a249bfbd32f5305b1.webp"
+  ],
+  "search_coat_colors": [
+    "чёрный",
+    "белый"
   ]
 }

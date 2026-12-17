@@ -40,5 +40,8 @@
   "sex": "female",
   "age": "3 года",
   "size": "medium",
-  "special_features": "Гастродиета"
+  "special_features": "Гастродиета",
+  "search_coat_colors": [
+    "рыжий"
+  ]
 }

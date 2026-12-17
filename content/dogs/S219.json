@@ -22,5 +22,10 @@
   "sex": "female",
   "age": "5 лет",
   "size": "medium",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ]
 }

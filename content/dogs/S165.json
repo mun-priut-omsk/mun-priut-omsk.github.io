@@ -26,5 +26,10 @@
   "sex": "male",
   "age": "6 лет",
   "size": "medium",
-  "special_features": ""
+  "special_features": "",
+  "search_coat_colors": [
+    "чёрный",
+    "палевый",
+    "чёрно-подпалый"
+  ]
 }

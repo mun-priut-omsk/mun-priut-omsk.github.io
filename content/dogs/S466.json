@@ -1,0 +1,24 @@
+{
+  "id": "S466",
+  "name": "Собака S466",
+  "description": "Бело-кремовая собака с густой пушистой шерстью и чуть более тёмными ушами. Уши стоячие треугольные, морда вытянутая, глаза тёмные; нос розовато-чёрный, вокруг глаз и на переносице заметны светло-рыжеватые участки. Передние лапы белые.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/609fd2c6274aecd9c952a7f7b99e0f12ecc86eede33273e03118788f594733df.webp",
+    "/media/library/88be48e68bce212fa386e3d6c994fd502997e4414b93f52c8faf2cdba1bbb3f1.webp",
+    "/media/library/82a1ea4bb827ba9da0602eb5580d6b00f61f2634db72b5802d6a06ab175cb99e.webp",
+    "/media/library/1e4d4120fbbe5e15964f4118fd2dc7eac77e4ef4fa5299cfede695480efe7457.webp",
+    "/media/library/3c812006d6fa88f57283caaa1db3d31a1289f8e13ea9536bab426685b01a54b8.webp",
+    "/media/library/81c7de4eceed9b062d995b3794212c55e6850c7dfad8a6342022ff2243f85498.webp",
+    "/media/library/d1e376c161359ce9df406fb918c6842de23d8435c71c6a73c2ae4cb2a249e5a9.webp",
+    "/media/library/461e1882fd2c94eff135740eda527b24f627a8fbc99a35651d2add5d43795e11.webp",
+    "/media/library/5e0a5b8b30b56d4f987d3ba631881056570b1929b1e291c51bbad693b593f6d0.webp"
+  ]
+}

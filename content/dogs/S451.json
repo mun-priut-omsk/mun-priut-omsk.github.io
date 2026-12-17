@@ -1,0 +1,24 @@
+{
+  "id": "S451",
+  "name": "Собака S451",
+  "description": "Серо-чепрачная собака с тёмной спиной, светло-палевой головой, бело-кремовыми грудью и ногами. На морде тёмная маска и более светлая середина лба; глаза карие, нос чёрный. Шерсть густая средней длины, уши треугольные полустоячие с отогнутыми концами. Красная бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "красная"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/10fd95ceafe72d74087b1866f1c78abfb8fcad3e1a134e317a17dd78a4523321.webp",
+    "/media/library/0a5369e1ed7d60c42ee80ee78bc8f45a5fab372975bd22168b6cf8358ce666f1.webp",
+    "/media/library/590337f42b3a0780eb8dd92116370028b3f6960d4e59ca62b0d90b7192861e65.webp",
+    "/media/library/faae650daf29d486a6eb95ad81516f0481cb3069993cce3d91c95e37f60e6614.webp",
+    "/media/library/d17bc759c5fa996d28581417b4619652fafc873b4c6122d1353c3f139ae8bc04.webp",
+    "/media/library/b74052fd62579735156b61e49f23fea2124e555e0be095d830dc83c4385a3e95.webp",
+    "/media/library/9483fd2996450170e3e79023ead063076d66106af004bc8aa1debb4569b24b18.webp"
+  ]
+}

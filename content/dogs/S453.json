@@ -1,0 +1,22 @@
+{
+  "id": "S453",
+  "name": "Собака S453",
+  "description": "Тёмно-бурая почти чёрная собака с рыжевато-серыми участками на щеках, груди и ногах, небольшой светлой отметиной на груди. Шерсть короткая, морда узкая вытянутая, нос чёрный, глаза карие. Уши висячие, телосложение стройное, ноги длинные.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/64deeeba80aab0e2f0e5cf691d6d585e69b514ce834a21d45a55d41ed16cb9c9.webp",
+    "/media/library/2f769974465b6b655a09a4627d607c8820e2640ea352fd9db4d9357184b765b1.webp",
+    "/media/library/d01a16ff6588221285422c0b1e83abc44ed909d6ce1f65302950963eb3f25acb.webp",
+    "/media/library/78aed4e6d40a73bcea4023e7595e720cedf79923b763949d4c35764ffc77c21d.webp",
+    "/media/library/f7f8c4cc1e95ad8e5adc85644aec2ab079cef0b518ef7f8497d1e86652c27d40.webp",
+    "/media/library/10b72f7b979a4d45f031cfc8a970c22a0e7aea8c682e21fa5fae29705dfe705a.webp",
+    "/media/library/5b3ac7c34985fa2eeb2ab54e9422f96a5c05bbd24e6576a172872fe4bf628754.webp"
+  ]
+}

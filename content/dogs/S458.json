@@ -1,0 +1,19 @@
+{
+  "id": "S458",
+  "name": "Собака S458",
+  "description": "Рыжевато-серая собака с более тёмной спиной и воротником, светло-палевыми мордой и ногами. Шерсть густая средней длины, хвост пушистый. Уши небольшие полустоячие с отогнутыми концами, морда вытянутая, нос чёрный, глаза карие.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/ab522602487bf4f112714fba79752032de9ce3126322ab4f906744aa89087cda.webp",
+    "/media/library/0735384e249d43348aca99229f55f5818e799644cd4e77baa8a286a9e40d8cf2.webp",
+    "/media/library/5ca573dc905c6bf583346ceb1d52934df0817c1d85ad2596dc75fe80fd89c532.webp",
+    "/media/library/f4dca4e909a5838ae501993729d8b21f6fc91099d9cb13f73176c9ee4aa48a98.webp"
+  ]
+}

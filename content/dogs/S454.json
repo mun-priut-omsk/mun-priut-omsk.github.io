@@ -1,0 +1,18 @@
+{
+  "id": "S454",
+  "name": "Собака S454",
+  "description": "Светло-палевая короткошёрстная собака с затемнённой мордой, более светлыми грудью и нижними частями ног. Голова клиновидная, нос чёрный, глаза тёмные; уши треугольные полустоячие, кончики отогнуты. На шее тёмный ошейник.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/4733e9ea420dd374ebc09e4d98b640f35f859f8c635c80b06f2a196c4fd2731d.webp",
+    "/media/library/d4fdd58f7cfb15cc6db197c708bc25c9a8a85fc3e8ca3ebc9a37fc6bac8ec22a.webp",
+    "/media/library/6ac1c04b78a273feecf02185e5e6a9f490310a498d44cc1c6675d30c2000e488.webp"
+  ]
+}

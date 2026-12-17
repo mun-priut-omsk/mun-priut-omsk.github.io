@@ -1,0 +1,23 @@
+{
+  "id": "S452",
+  "name": "Собака S452",
+  "description": "Чёрно-бурая собака с густой короткой или средней длины шерстью и узкой светлой отметиной по центру груди. Голова широкая, морда округлая, нос чёрный, глаза карие. Уши небольшие висячие или полувисячие, корпус крепкий. На шее ошейник. Цвет ушной бирки на фотографиях не различим.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/cca2fb863192e6dc924936c4a1ffc8f7491690d05ca6b178021ea9c5842d0d75.webp",
+    "/media/library/e5ae707d1b80d337a03ebaabfab38b9268d0306b18524ae2685cd9557fab88aa.webp",
+    "/media/library/efa1b7cfd9599a10f004fd77dcf57136bc0635bfef32396d762ab5cae24fcead.webp",
+    "/media/library/275abbfbe6e389f1fa5c51d76884baecaa4774cd08506c9cb038bb55236d4f9a.webp",
+    "/media/library/17e14e723369303af4b904077221af64757ed42269e614384d56351f1c37d02a.webp",
+    "/media/library/d02d5a94fcfbb8e72e1cb5e63a520eb0dc8cf5e4f29fa8dd8e52b824755d520b.webp",
+    "/media/library/06a8168e98f46514066bed94dd0d4965417972afe4d56c3bab4393eca0feb48d.webp",
+    "/media/library/84fd6d3dc01c582bc0f4df4706e2ff701b241a34ca9736175914b4b0a35042a0.webp"
+  ]
+}

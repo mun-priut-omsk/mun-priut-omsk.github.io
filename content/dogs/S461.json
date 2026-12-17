@@ -1,0 +1,23 @@
+{
+  "id": "S461",
+  "name": "Собака S461",
+  "description": "Чёрная собака с округлыми светло-кремовыми отметинами над глазами, светлыми щеками, белой грудью и светлыми нижними частями ног. Морда вытянутая, чёрная со светлыми боками, глаза карие, нос чёрный. Шерсть короткая или средней длины, уши висячие, хвост поднятый.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/b316d9f2397018bee4f29b8b2d34287f2f25acee8786ed8022f0b8e3af2f535c.webp",
+    "/media/library/32ee8741a9c6f3381e9f4c8839e797489f9261f12fcb196f6cae6b6566002cb6.webp",
+    "/media/library/4d2a4be334073f84b92244c4c14c8f7b2bbd11b3dcdf7b74a5ccb247f5ea9be2.webp",
+    "/media/library/97bb3555bc02672ee2abe86b25fb06071c5a9a3579f57919504dfe83cf685a3b.webp",
+    "/media/library/4343c4b1ccc72459b5a926729b988a1083b9054ca1615076171261f77b0527ee.webp",
+    "/media/library/0c8b783d9d642d5483bc72a9e132065dccc6aac34c13c6102b49f94df8eceaf6.webp",
+    "/media/library/21f22d612d70831139c3d0d5ec9d1a8a58e50e29b87b25d2425c92f2e01817ee.webp",
+    "/media/library/e134cf30f1f833c4c8ae79aab1409cde44febfca736487fab071b52dccc31b4d.webp"
+  ]
+}

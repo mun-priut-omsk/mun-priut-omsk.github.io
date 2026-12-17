@@ -1,0 +1,35 @@
+{
+  "id": "S449",
+  "name": "Собака S449",
+  "description": "Белая короткошёрстная собака с бежевыми висячими ушами, небольшим бежевым пятном на лбу и светло-бежевыми участками около глаз. Морда вытянутая, нос чёрный с розовым участком сверху, глаза тёмные; телосложение стройное, ноги длинные. Красная бирка №3900.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "3900",
+  "tag_colors": [
+    "красная"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/845412ab961bd09c3ea1ac93a1a1053a8513ec1b7abf1d370e79cfa672ebd51a.webp",
+    "/media/library/0523f5e05284b909647f4648d312d2eeb87480dc36d8df5e65e0a32123f1d7cb.webp",
+    "/media/library/8f4186f8fa221b99d9876d10716ee5ea6059f95b21928dd99903834e06aa981b.webp",
+    "/media/library/206e41576bdb7e805e527a90594d5d6787d436dcf5afb9408d2df29d80b28f70.webp",
+    "/media/library/8c3359ee696db7ef9ceae898674133de814523d5e45412bb1ada3e3374bf7cb8.webp",
+    "/media/library/7c591b48a076a6f60d8334535472f4082e646f0c2cd65be1842d31519a69c710.webp",
+    "/media/library/90ba27ec466ca56d610969ba84743ce36daccb13893a00026592fc5fa95ab39b.webp",
+    "/media/library/b8c0a647f0f7a93c9c872f57a4a64b47c27db0b76a6422c227dcc4396384afb6.webp",
+    "/media/library/70bfd7585bb7b0d628f5524dc144a6d9f197d3f2a83f74f3742f48ba5cbf2a43.webp",
+    "/media/library/778ab7318f08b3b33b997156adb329adc4117d6f517d18eadfe20dce214dbb3a.webp",
+    "/media/library/e4337243f80d1f6923041eb4892d8bba26c19bacb7c909adc0d400a8b34902fd.webp",
+    "/media/library/063f865201cfd74d52bc63b4a73be58591a62512ee4c2bd5bf80bc4ac8879003.webp",
+    "/media/library/94575be27888040479e93b791582b8dbea04bc3b730ce51b38ea857f2ca96100.webp",
+    "/media/library/fa9ca16d15070c0699765a40a9a6763baea2e7894c86e9544984ab62f21e28d8.webp",
+    "/media/library/5708d787d97dd2111cbdb5bd858368e114097a6fd250dd22224feb795692ee85.webp",
+    "/media/library/45458b0e2427c0a96c84966aa0c72ab09d0a3f168e86a3b6a80e43c1bc606e9d.webp",
+    "/media/library/b546a5dc075679e8d42e752d321c1e50473ac0c34f950eab9bdd9e1247de3928.webp",
+    "/media/library/dbe88a0dc835dd7f8637e97951a1362db6145689cb07fcbd16fc8456e2ecffd4.webp"
+  ]
+}

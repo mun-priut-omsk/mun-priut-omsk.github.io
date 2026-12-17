@@ -1,0 +1,31 @@
+{
+  "id": "S460",
+  "name": "Собака S460",
+  "description": "Чёрная собака с крупным белым пятном на груди, белыми пальцами передних лап и светлой седоватой шерстью вокруг губ. Шерсть короткая густая, телосложение крепкое, хвост длинный. Уши треугольные, на разных снимках стоячие и отведённые в стороны; глаза карие, нос чёрный. На шее тёмный ошейник.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/458acb7d1fce8eb3de884d8d34afe9b2056530652b19760ab54bf343ffb385df.webp",
+    "/media/library/31f243aa5a981b9bb015e3d91e213b1675ca7d4583dac3c8fb70c92d8b18ec72.webp",
+    "/media/library/c855c8476a193a36df9bca3427620ac84379b9885c38d0c8454ab13b64fcffb6.webp",
+    "/media/library/1e329afb0401fbef4c47574e29323933ee71f758f9c2d80946deb225ebaf8105.webp",
+    "/media/library/c8595ee42068ada2df411d3f3f8cff30f9d8e5a4566d38d5367556da56b01205.webp",
+    "/media/library/438f92a072adf6f03e1aaa5b213485cbbb7fedee559d93d2eca6f7cd1de1d421.webp",
+    "/media/library/fe9e96e32250dd277eb8a505a099da12d74525ca0442cdc101baf392127a1e37.webp",
+    "/media/library/36794c2b385a8c84c3ac35794131264b01836d2f20c033eb685b9e09439ac404.webp",
+    "/media/library/70b555e48d42d68765091fb3e1376fbf5d2826fdac04f118735d46a3014a60ba.webp",
+    "/media/library/12e24ebdd2a6ed8ca980c7f0b38ead3d3df521342f3685be2ee77e9c9c3d5776.webp",
+    "/media/library/0468fee14c578bde8ddb12ba93b71935e80b366e92b718328c52bbf0768021dc.webp",
+    "/media/library/38543e797bc4124dcd7d4efb26509a1bf8b311f34a66104ea1ef241fbc1cdca3.webp",
+    "/media/library/29aab522e0ea81a45c706e09ba9167f048d32bb376c5c31fbd9e3f44c1488d2b.webp",
+    "/media/library/ecfe37ecfb7fe1667a23a7023c845fcbff9fee359057eedd53e465a4fd7c3076.webp",
+    "/media/library/2608facdf65eb240c3bd794d77db772cba7eecc9d98be4e1a6f6f3ad4bbc205a.webp",
+    "/media/library/179b41417cca219dc4fc52c53d309f854ed238938fa0dea563ff4e92eded80d0.webp"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "S455",
+  "name": "Собака S455",
+  "description": "Чёрно-рыжая собака овчарочного типа: чёрный чепрак, рыжие щёки, грудь и ноги, тёмная маска на вытянутой морде. Шерсть густая средней длины, уши крупные стоячие треугольные, хвост длинный пушистый. На шее широкий розовый ошейник. Внешнее сходство: немецкая овчарка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/89aa70eb2aa70e7a4eb3342c3fb32ae307d56b14603445e6a5fa8b5005ad6ba8.webp",
+    "/media/library/39f0571f862bdbf673f888d1f448d7dd7c184d115e855e331f2e7bffdcdcc298.webp",
+    "/media/library/cf259b5210470b87481186b6048fa102ba21ce292b59b10e14dd639c6b9fe997.webp",
+    "/media/library/769e1c6e87b2df0f77d189c4abbe2e8f9ae17f448deb13ab5c9baf8a73965806.webp"
+  ]
+}

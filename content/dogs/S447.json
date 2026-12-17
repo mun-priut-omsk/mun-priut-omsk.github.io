@@ -1,0 +1,27 @@
+{
+  "id": "S447",
+  "name": "Собака S447",
+  "description": "Чёрная собака с рыжим подпалом над глазами, на щеках и нижних частях лап. Вокруг губ и подбородка светлая седоватая шерсть; глаза карие, нос чёрный. Шерсть густая, короткая или средней длины, уши небольшие полувисячие, хвост длинный с более пушистым концом. На одном из снимков видна голубая бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "голубая"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/26bc691e82daf3f35a1f1b2b22ad0ce3038ab06238064f4d7cc22e80e5269269.webp",
+    "/media/library/740616d3a720782644fe941252e0478da849f8b0c336190ac37c7ad256156bb2.webp",
+    "/media/library/824113cab72e1babf09bd64020fbc07eac21e1bf9e7984881eda6bbc387ee0f3.webp",
+    "/media/library/4e6f7bf2b774915381faf3e8da8fb4c919d17427bbd7a6882dbc198fbb27bf1e.webp",
+    "/media/library/cf87635f01dc398f42f6a78661b964606580adad7edeebe3eeb12a8426112c7a.webp",
+    "/media/library/75079bce808c21606a1bf9032151c95de7a89c444cdeaf55333f4edc6f95c5c4.webp",
+    "/media/library/44ad3ac00df07a9a6919de43b5c75958590ed5906be38f02c738221858997fcf.webp",
+    "/media/library/353db0cfa2fa7d596ac3de5d8709c0ea986ed7137e4f83a7460668b656634a03.webp",
+    "/media/library/4468f02872892250e9b3d612cd030953c5962c730ecdbdcdd1a5cf7da2260841.webp",
+    "/media/library/97948cc24f8469b94ef7077661e4e258891cb9a6580719ffc268cd4e02111512.webp"
+  ]
+}

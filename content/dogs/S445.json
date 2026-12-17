@@ -1,0 +1,26 @@
+{
+  "id": "S445",
+  "name": "Собака S445",
+  "description": "Чёрно-серая длинношёрстная собака со светлой грудью, воротником, передними лапами и нижней частью морды. Шерсть пышная на шее и хвосте; уши треугольные полустоячие, кончики отогнуты. Морда вытянутая, глаза карие, нос чёрный. Голубая бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "голубая"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/c17125b650a1aac19716810ee0b86049e1f51be4ea6ade89621915d8ef9d64a7.webp",
+    "/media/library/7fb2fe8b9a144aeace42bb9b9c984fb6674c3a9ac7492abc5048fefaebe08e84.webp",
+    "/media/library/df05aca1a12f27a077f85f8faf77dd24da620a11f131d3a98f8f7b9f207eb6b2.webp",
+    "/media/library/01ca60b57101b0657166c4402a577d67db24ffb3a81949f87442e86677803395.webp",
+    "/media/library/91765be2c3fc9fa11fddd7f84e41ea835369628f4989d84c3e2890637a572ae3.webp",
+    "/media/library/9cbc0aa26105a17bfa873e1788e437813e46d7e1e70834a3dcef23a510ab320a.webp",
+    "/media/library/1f848daf30f01e82e9603dd67d65a906f62dc8ed2145053b5cd6bebccbf94592.webp",
+    "/media/library/7fdcbbd800c5dfd9829b4b6122839114f2d976f81443dd92dec70a2ec109949d.webp",
+    "/media/library/d0a3456b8b2b7d2a86a3da11d551f9e1d5aca131fcf920f1ff1cf99a51747178.webp"
+  ]
+}

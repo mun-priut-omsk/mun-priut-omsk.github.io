@@ -1,0 +1,25 @@
+{
+  "id": "S444",
+  "name": "Собака S444",
+  "description": "Бело-кремовая собака с рыже-палевыми ушами и крупным палевым участком на спине. Шерсть средней длины, на груди и хвосте более пушистая; морда светлая, нос розовато-чёрный, глаза тёмные. Уши полувисячие, хвост пушистый. Голубая бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "голубая"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/228238c5d5854f8488980e77cab042ba23f141b0153337bd25c171c47bc11784.webp",
+    "/media/library/1a9f5ce1d610b487b12ae73d17eae20da883fc0a58f93b3b9d5caea9ad87645d.webp",
+    "/media/library/a620766c22752260aa024493404ed203aa86bcd2a13b65116a603e0fc223ee5c.webp",
+    "/media/library/8a80bd3a292a12a0815b2048ace4cdbf9e868d831e8cd58b12920dd9596b317d.webp",
+    "/media/library/df91050e39d30e39d9ab0c56a6751d6a6ab77f55acb04ad63e415f12fb1bd177.webp",
+    "/media/library/dcc0cdc6a8035ee21d393d53451aca37f075aae0f2e40794d8fdf4f7508831bb.webp",
+    "/media/library/dbeae15291fffff4078225f3cc51ad1e83d0d2491914295af2c0352c54885ecf.webp",
+    "/media/library/27603a9723bb1b43672450e8655b62c9de37bcf4f800a870a2c1fa54c1970958.webp"
+  ]
+}

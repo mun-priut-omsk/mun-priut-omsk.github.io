@@ -1,0 +1,22 @@
+{
+  "id": "S468",
+  "name": "Собака S468",
+  "description": "Чёрно-серо-белая собака с тёмной спиной, белыми грудью, животом и ногами. Морда преимущественно тёмная, со светлой серединой, белыми боками и небольшими рыжеватыми участками около глаз. Шерсть густая средней длины, уши небольшие полустоячие, хвост поднятый с белым концом. Красная бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "красная"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/4d84c69678ad1bfea7d74a4ed596437d6a80de7e5953b3b566dd4eeb19d2135d.webp",
+    "/media/library/6bab1bad92791ad2d15953f68d3f39777d5f4fbbd6f56629bfd0051d5578b535.webp",
+    "/media/library/0ed85edd9d9650c77fb9077b1a0040f26017de82df491872e22f23eee6e0690f.webp",
+    "/media/library/b69ea7a209b571eefa52f640af75dc8b22f3b53a19d6f68447e84e67df4eef88.webp",
+    "/media/library/3d3f9b8d7c5fddac1c6d477c9a4bdf971e1fd140474978b481b687e03ede2698.webp"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "S465",
+  "name": "Собака S465",
+  "description": "Жесткошёрстная собака с бело-кремовыми мордой, грудью и передними лапами, тёмным корпусом и рыжеватыми ушами. Морда узкая с выраженными усами и бородой, нос чёрный, глаза тёмные. Уши крупные треугольные стоячие, шерсть на голове и корпусе лохматая.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/112e7be32d18023d4b15aa78cd3df54a2b8a0d9b7d869d7bdcbad95dae88cd72.webp",
+    "/media/library/61d27f6bdac15c4fda8d75a07708313b6c11a691e071dc2a249bfbd32f5305b1.webp"
+  ]
+}

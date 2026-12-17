@@ -1,0 +1,18 @@
+{
+  "id": "S459",
+  "name": "Собака S459",
+  "description": "Рыже-бурая длинношёрстная собака с чёрным чепраком, светлой грудью и светлыми кончиками лап. Морда рыжая с тёмным носом, уши небольшие полувисячие; шерсть на шее и хвосте пышная, поднятый хвост со светлым концом.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/57e6d4b0922fdff633bb460de5d3bb2bc8f94a170a7e439bcba7da07e4756e47.webp",
+    "/media/library/7e2d526b3d5c2259790bc94bfeef29fa31b1d7361da5d88e892ce0f47095dbc9.webp",
+    "/media/library/30bdfcba4f0289bfc779575e82dbffc9f6b759c633227d5536d73bb752aa7a61.webp"
+  ]
+}

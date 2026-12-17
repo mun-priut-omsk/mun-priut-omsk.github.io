@@ -1,0 +1,25 @@
+{
+  "id": "S457",
+  "name": "Собака S457",
+  "description": "Рыже-золотистая собака с белой проточиной на морде, белыми грудью и нижними частями ног. Шерсть густая средней длины, на хвосте длиннее; хвост поднятый пушистый, на конце светлый. Уши висячие, морда широкая, нос чёрный. Жёлтая бирка.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "жёлтая"
+  ],
+  "status": "unknown",
+  "photos": [
+    "/media/library/ee83cdba32f2e24c21b95f9e0fd3c84dd2e9d69299c33d221b1920342443a99d.webp",
+    "/media/library/4127acfecaf25cf5505026ec37a0b01c2ec5ea525904934a012fe9534c53df68.webp",
+    "/media/library/478d20336a036f0ef333bc64bf361c021c183f2cb6abf440e6c02c6441f2a833.webp",
+    "/media/library/2378ed856b45fb6d91f8519ff2e60be57558b7c051a0a496ad8d2946351026b9.webp",
+    "/media/library/55fe91cc90fa7d7147c00d57641d056e7dd8372106d3541ef4764f549dab483a.webp",
+    "/media/library/2042513e1ae97a2a12112d16d81be890635d4ccd229c759727ef8af9adcf484e.webp",
+    "/media/library/358af7f7b057cf19e7700dd57bd172393d09a3199d47843dd9ae236c5a2ee5f4.webp",
+    "/media/library/f163acc095d177cc1c6096096862709347c05a8ee21161f1c7eed77dd856dbf1.webp"
+  ]
+}

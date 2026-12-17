@@ -1,0 +1,20 @@
+{
+  "id": "S456",
+  "name": "Собака S456",
+  "description": "Чёрная длинношёрстная собака со светло-кремовыми округлыми отметинами над глазами и на щеках, белыми грудью и нижними частями передних лап. Морда тёмная с более светлой серединой и подбородком, нос чёрный, глаза карие. Уши небольшие висячие, на шее и хвосте длинная пышная шерсть.",
+  "character_description": "",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "status": "unknown",
+  "photos": [
+    "/media/library/a177b383f49f92c4b0bcc4b57825bd7b6ef4f823ee940fe2a32c7fccf86f76be.webp",
+    "/media/library/8c6b9de915a3ba5605d15a1aaf67b9b6cd8cb949eff878ad38f79b2f9734de45.webp",
+    "/media/library/ec44ad6c19a972ebc0dfa294fedbf0530543863543653ca63b541d398ebc7652.webp",
+    "/media/library/0652837ec6c8ae92bab04d90299049ca42f984df4723c6fc2828acbfa68112c7.webp",
+    "/media/library/5df9145e9491e1f1e9d4b4bb512a41861e042b6d21b89a0de46d254fe92c8602.webp"
+  ]
+}

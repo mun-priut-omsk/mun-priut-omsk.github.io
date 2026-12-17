@@ -23,7 +23,7 @@
   const features=String(d.special_features||'').trim();if(features){const badge=featureBadge(features);badge.id='card-features-'+d.id;photo.append(badge);describedBy.push(badge.id);}
   if(d.status==='home')photo.append(node('span','home-badge','Дома'));
   photo.append(node('span','photo-amount',d.photos.length+' фото'));
-  const body=node('div','card-body'),heading=node('div','card-heading'),arrow=node('span','card-arrow','↗');arrow.setAttribute('aria-hidden','true');heading.append(node('h3','',d.name),arrow);body.append(heading);
+  const body=node('div','card-body'),heading=node('div','card-heading');heading.append(node('h3','',d.name));body.append(heading);
   const profile=M.profileLabels(d),traits=[profile.sex,profile.age,profile.size].filter(Boolean);
   if(traits.length){
    const summary=node('p','card-summary');summary.id='card-summary-'+d.id;summary.setAttribute('aria-label',traits.join(' · '));
@@ -33,6 +33,8 @@
    }
    body.append(summary);describedBy.push(summary.id);
   }
+  const more=node('span','card-more'),surface=node('span','card-more-surface'),arrow=node('span','card-more-arrow','→');arrow.setAttribute('aria-hidden','true');
+  surface.append(node('span','','Подробнее'),arrow);more.append(surface);body.append(more);
   if(describedBy.length)button.setAttribute('aria-describedby',describedBy.join(' '));
   button.append(photo,body);button.addEventListener('click',()=>openDog(d,button));article.append(button);return article;
  }

@@ -5,7 +5,7 @@
   "character_description": "",
   "sex": "male",
   "age": "4 года",
-  "size": "medium",
+  "size": "large",
   "tag_number": "",
   "tag_colors": [],
   "status": "unknown",
@@ -15,5 +15,6 @@
   ],
   "previous_ids": [
     "N54a5226cddcd"
-  ]
+  ],
+  "special_features": "Хромает"
 }

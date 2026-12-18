@@ -32,3 +32,16 @@ photo.emit('touchstart',{touches:[{clientX:160,clientY:100}]});photo.emit('touch
 const pair=make(2);assert.equal(byClass(pair,'card-gallery-dot').length,2);
 assert.equal(byClass(card,'card-gallery-arrow').length,2);assert.equal(next.attributes['aria-label'],'Следующее фото: Лада');
 console.log('PASS: arrows, wraparound, keyboard, selected photo in profile, bounded indicator, single photo, touch direction/threshold/cancel and click suppression; no nested buttons');
+
+context.M.profileLabels=()=>({sex:'Мальчик',age:'Взрослый',size:'Средний'});
+const preview=short_info=>context.card({id:'S322',name:'Бим',photos:[{thumb:'cover'}],short_info});
+for(const empty of [undefined,null,'','  \n  ']){
+ const emptyCard=preview(empty);assert.equal(byClass(emptyCard,'card-short-info').length,0);
+ assert.deepEqual(byClass(emptyCard,'card-body')[0].children.map(n=>n.className),['card-heading','card-summary','card-more']);
+}
+const text='Собака-улыбака и профессиональный обниматель',withInfo=preview('  '+text+'  '),info=byClass(withInfo,'card-short-info')[0];
+assert.equal(info.textContent,text);
+assert.deepEqual(byClass(withInfo,'card-body')[0].children.map(n=>n.className),['card-heading','card-short-info','card-summary','card-more']);
+assert(byClass(withInfo,'card-open')[0].attributes['aria-describedby'].includes('card-short-info-S322'));
+assert.equal(byClass(preview('<b>Текст</b>'),'card-short-info')[0].textContent,'<b>Текст</b>');
+console.log('PASS: short info order, trim, missing/null/whitespace omission, accessible description, plain text');

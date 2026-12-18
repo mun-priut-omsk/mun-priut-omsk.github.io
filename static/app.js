@@ -36,6 +36,8 @@
   if(d.status==='home')photo.append(node('span','home-badge','Дома'));
   photo.append(node('span','photo-amount',d.photos.length+' фото'));
   const body=node('div','card-body'),heading=node('div','card-heading');heading.append(node('h3','',d.name));body.append(heading);
+  const shortInfo=String(d.short_info||'').trim();
+  if(shortInfo){const info=node('p','card-short-info',shortInfo);info.id='card-short-info-'+d.id;body.append(info);describedBy.push(info.id);}
   const profile=M.profileLabels(d),traits=[profile.sex,profile.age,profile.size].filter(Boolean);
   if(traits.length){
    const summary=node('p','card-summary');summary.id='card-summary-'+d.id;summary.setAttribute('aria-label',traits.join(' · '));

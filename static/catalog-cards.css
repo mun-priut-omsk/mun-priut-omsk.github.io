@@ -45,3 +45,5 @@
 /* Center vector icons geometrically, independent of font baselines. */
 .photo-arrow{display:grid;place-items:center;padding:0;line-height:1}
 .photo-arrow>svg,.catalog-layout .card-gallery-arrow>svg{display:block;width:20px;height:20px;pointer-events:none}
+
+.catalog-layout .card-short-info{min-width:0;margin:0 0 12px;color:var(--ink);font:400 16px/1.5 'Segoe UI',Arial,sans-serif;overflow-wrap:anywhere}

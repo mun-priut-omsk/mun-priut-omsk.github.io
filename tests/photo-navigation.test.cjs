@@ -10,7 +10,7 @@ class Element{
 const all=(element,predicate)=>[...(predicate(element)?[element]:[]),...element.children.flatMap(n=>all(n,predicate))];
 const byClass=(element,cls)=>all(element,n=>n.className.split(' ').includes(cls));
 let clock=1000,opened=[];
-const context={node:(...args)=>new Element(...args),imageURL:path=>path,M:{profileLabels:()=>({})},openDog:(...args)=>opened.push(args),Date:{now:()=>clock}};
+const context={document:{createElementNS:(ns,tag)=>new Element(tag)},node:(...args)=>new Element(...args),imageURL:path=>path,M:{profileLabels:()=>({})},openDog:(...args)=>opened.push(args),Date:{now:()=>clock}};
 vm.createContext(context);const source=fs.readFileSync('static/app.js','utf8');vm.runInContext(source.slice(source.indexOf(' function enablePhotoSwipe('),source.indexOf(' function filtered(')),context);
 const make=count=>context.card({name:'Лада',id:'S419',photos:Array.from({length:count},(_,i)=>({thumb:'photo'+i})),status:'shelter'});
 const single=make(1);assert.equal(byClass(single,'card-gallery-controls').length,0);

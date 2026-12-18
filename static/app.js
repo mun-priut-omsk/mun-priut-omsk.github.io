@@ -51,7 +51,7 @@
   let photoIndex=0,suppressClickUntil=0;
   button.append(photo,body);button.addEventListener('click',event=>{if(Date.now()<suppressClickUntil){event.preventDefault();return;}openDog(d,button,photoIndex);});article.append(button);
   if(d.photos.length>1){
-   const controls=node('div','card-gallery-controls'),previous=node('button','card-gallery-arrow card-gallery-previous','←'),next=node('button','card-gallery-arrow card-gallery-next','→'),indicator=node('span','card-gallery-indicator');
+   const controls=node('div','card-gallery-controls'),previous=node('button','card-gallery-arrow card-gallery-previous'),next=node('button','card-gallery-arrow card-gallery-next'),indicator=node('span','card-gallery-indicator');
    controls.setAttribute('role','group');controls.setAttribute('aria-label','Фотографии: '+d.name);
    indicator.setAttribute('aria-live','polite');indicator.setAttribute('aria-atomic','true');
    const status=node('span','sr-only'),dots=Array.from({length:Math.min(5,d.photos.length)},()=>{const dot=node('span','card-gallery-dot');dot.setAttribute('aria-hidden','true');indicator.append(dot);return dot;});indicator.append(status);
@@ -62,6 +62,9 @@
     dots.forEach((dot,i)=>dot.classList.toggle('active',offset+i===photoIndex));
    }
    for(const [arrow,delta,label] of [[previous,-1,'Предыдущее фото'],[next,1,'Следующее фото']]){
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg'),path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:'20',height:'20',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))icon.setAttribute(key,value);
+    path.setAttribute('d',delta<0?'M19 12H5m6-6-6 6 6 6':'M5 12h14m-6-6 6 6-6 6');icon.append(path);arrow.append(icon);
     arrow.type='button';arrow.setAttribute('aria-label',label+': '+d.name);arrow.addEventListener('click',()=>showPhoto(delta));
    }
    controls.append(previous,indicator,next);article.append(controls);showPhoto(0);

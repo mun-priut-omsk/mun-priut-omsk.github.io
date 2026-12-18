@@ -41,3 +41,7 @@
 .catalog-layout .card-photo,.gallery-stage{touch-action:pan-y}
 @media(hover:hover){.catalog-layout .card-gallery-arrow:hover::before{background:#f0e3eb}}
 @media(prefers-reduced-motion:reduce){.catalog-layout .card-gallery-arrow::before{transition:none}}
+
+/* Center vector icons geometrically, independent of font baselines. */
+.photo-arrow{display:grid;place-items:center;padding:0;line-height:1}
+.photo-arrow>svg,.catalog-layout .card-gallery-arrow>svg{display:block;width:20px;height:20px;pointer-events:none}

@@ -27,3 +27,17 @@
 @media(max-width:1100px){.catalog-layout .dog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.catalog-layout .card-body{padding:22px 22px 25px}}
 @media(max-width:600px){.catalog-layout .dog-grid{grid-template-columns:minmax(0,1fr);gap:22px}.catalog-layout .card-body{padding:24px 24px 27px}.catalog-layout .card-heading h3{font-size:28px}.catalog-layout .card-summary{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.catalog-layout .dog-card,.catalog-layout .card-photo img,.catalog-layout .card-more-surface{transition:none}.catalog-layout .dog-card:hover,.catalog-layout .dog-card:hover img{transform:none}}
+
+/* Sibling controls avoid nesting buttons inside the card-opening button. */
+.catalog-layout .card-gallery-controls{position:absolute;inset:0 0 auto;aspect-ratio:1.1;z-index:2;pointer-events:none}
+.catalog-layout .card-gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#9f326b;font-size:23px;line-height:1;pointer-events:auto;isolation:isolate;touch-action:manipulation}
+.catalog-layout .card-gallery-arrow::before{content:'';position:absolute;inset:5px;border:1px solid #e8cddd;border-radius:50%;background:#fff7fbf2;z-index:-1;transition:background-color .18s ease}
+.catalog-layout .card-gallery-previous{left:4px}.catalog-layout .card-gallery-next{right:4px}
+.catalog-layout .card-gallery-arrow:active::before{background:#e8cddd}
+.catalog-layout .card-gallery-arrow:focus-visible{outline:3px solid #a43372;outline-offset:-2px}
+.catalog-layout .card-gallery-indicator{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px 7px;border-radius:999px;background:#fff7fbf2}
+.catalog-layout .card-gallery-dot{width:4px;height:4px;flex:none;border-radius:50%;background:#d8b8cb}
+.catalog-layout .card-gallery-dot.active{background:#9f326b}
+.catalog-layout .card-photo,.gallery-stage{touch-action:pan-y}
+@media(hover:hover){.catalog-layout .card-gallery-arrow:hover::before{background:#f0e3eb}}
+@media(prefers-reduced-motion:reduce){.catalog-layout .card-gallery-arrow::before{transition:none}}

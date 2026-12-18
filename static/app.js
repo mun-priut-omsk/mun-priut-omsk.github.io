@@ -17,6 +17,18 @@
   }
   badge.append(svg,node('span','card-feature-text',text));return badge;
  }
+ function enablePhotoSwipe(surface,onStep,onSwiped=()=>{}){
+  let start=null;
+  surface.addEventListener('touchstart',event=>{
+   start=event.touches.length===1&&!event.target.closest('.card-gallery-arrow,.photo-arrow,.card-feature-badge')?{x:event.touches[0].clientX,y:event.touches[0].clientY,time:Date.now()}:null;
+  },{passive:true});
+  surface.addEventListener('touchend',event=>{
+   const first=start;start=null;if(!first||!event.changedTouches.length)return;
+   const dx=event.changedTouches[0].clientX-first.x,dy=event.changedTouches[0].clientY-first.y;
+   if(Date.now()-first.time<900&&Math.abs(dx)>=40&&Math.abs(dx)>Math.abs(dy)*1.3){onSwiped();onStep(dx<0?1:-1);}
+  },{passive:true});
+  surface.addEventListener('touchcancel',()=>{start=null;},{passive:true});
+ }
  function card(d){
   const article=node('article','dog-card'),button=node('button','card-open'),describedBy=[];button.type='button';button.setAttribute('aria-label','Открыть карточку: '+d.name);
   const photo=node('div','card-photo'),img=node('img');img.src=imageURL(d.photos[0].thumb);img.alt=d.name;img.loading='lazy';img.decoding='async';photo.append(img);
@@ -36,7 +48,27 @@
   const more=node('span','card-more'),surface=node('span','card-more-surface'),arrow=node('span','card-more-arrow','→');arrow.setAttribute('aria-hidden','true');
   surface.append(node('span','','Подробнее'),arrow);more.append(surface);body.append(more);
   if(describedBy.length)button.setAttribute('aria-describedby',describedBy.join(' '));
-  button.append(photo,body);button.addEventListener('click',()=>openDog(d,button));article.append(button);return article;
+  let photoIndex=0,suppressClickUntil=0;
+  button.append(photo,body);button.addEventListener('click',event=>{if(Date.now()<suppressClickUntil){event.preventDefault();return;}openDog(d,button,photoIndex);});article.append(button);
+  if(d.photos.length>1){
+   const controls=node('div','card-gallery-controls'),previous=node('button','card-gallery-arrow card-gallery-previous','←'),next=node('button','card-gallery-arrow card-gallery-next','→'),indicator=node('span','card-gallery-indicator');
+   controls.setAttribute('role','group');controls.setAttribute('aria-label','Фотографии: '+d.name);
+   indicator.setAttribute('aria-live','polite');indicator.setAttribute('aria-atomic','true');
+   const status=node('span','sr-only'),dots=Array.from({length:Math.min(5,d.photos.length)},()=>{const dot=node('span','card-gallery-dot');dot.setAttribute('aria-hidden','true');indicator.append(dot);return dot;});indicator.append(status);
+   function showPhoto(delta){
+    photoIndex=(photoIndex+delta+d.photos.length)%d.photos.length;img.src=imageURL(d.photos[photoIndex].thumb);img.alt=d.name+' — фото '+(photoIndex+1);img.draggable=false;
+    status.textContent='Фото '+(photoIndex+1)+' из '+d.photos.length;
+    const offset=Math.max(0,Math.min(photoIndex-2,d.photos.length-dots.length));
+    dots.forEach((dot,i)=>dot.classList.toggle('active',offset+i===photoIndex));
+   }
+   for(const [arrow,delta,label] of [[previous,-1,'Предыдущее фото'],[next,1,'Следующее фото']]){
+    arrow.type='button';arrow.setAttribute('aria-label',label+': '+d.name);arrow.addEventListener('click',()=>showPhoto(delta));
+   }
+   controls.append(previous,indicator,next);article.append(controls);showPhoto(0);
+   controls.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();showPhoto(event.key==='ArrowLeft'?-1:1);}});
+   enablePhotoSwipe(photo,showPhoto,()=>{suppressClickUntil=Date.now()+500;});
+  }
+  return article;
  }
  function filtered(selection=state){
   const list=dogs.filter(d=>M.matches(d,selection));
@@ -101,8 +133,8 @@
   for(const match of text.matchAll(/\*\*([\s\S]+?)\*\*/g)){fragment.append(document.createTextNode(text.slice(position,match.index)),node('strong','',match[1]));position=match.index+match[0].length;}
   fragment.append(document.createTextNode(text.slice(position)));return fragment;
  }
- function openDog(d,source){
-  current=d;index=0;trigger=source;$('#dog-title').textContent=d.name;$('#dog-id').textContent='Карточка '+d.id;$('#detail-description').replaceChildren(renderCharacterDescription(d.character_description));$('#detail-description').hidden=!String(d.character_description||'').trim();$('#copy-status').textContent='';
+ function openDog(d,source,photoIndex=0){
+  current=d;index=photoIndex;trigger=source;$('#dog-title').textContent=d.name;$('#dog-id').textContent='Карточка '+d.id;$('#detail-description').replaceChildren(renderCharacterDescription(d.character_description));$('#detail-description').hidden=!String(d.character_description||'').trim();$('#copy-status').textContent='';
   const tags=$('#detail-tags');tags.replaceChildren();if(d.status==='home')tags.append(node('span','detail-tag','♡ Дома'));else if(d.status==='shelter')tags.append(node('span','detail-tag','В приюте'));
   appendProfileTags(tags,d);
   const features=String(d.special_features||'').trim();if(features)tags.append(node('span','detail-tag detail-feature',features));
@@ -112,6 +144,7 @@
  $('#close-dialog').addEventListener('click',()=>$('#dog-dialog').close());$('#dog-dialog').addEventListener('click',e=>{if(e.target===$('#dog-dialog'))$('#dog-dialog').close();});
  $('#dog-dialog').addEventListener('close',()=>{document.body.classList.remove('dialog-open');const url=new URL(location.href);url.searchParams.delete('dog');if(!restoring)history.replaceState(null,'',url);restoring=false;$('#detail-photo').removeAttribute('src');trigger?.focus({preventScroll:true});current=null;});
  const step=delta=>{if(current){index=(index+delta+current.photos.length)%current.photos.length;setPhoto();}};$('#previous-photo').addEventListener('click',()=>step(-1));$('#next-photo').addEventListener('click',()=>step(1));
+ enablePhotoSwipe($('.gallery-stage'),step);
  $('#dog-dialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
  $('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#copy-status').textContent='Ссылка скопирована — можно отправить её друзьям.';}catch{$('#copy-status').textContent='Скопируйте ссылку из адресной строки браузера.';}});
  $('#search').addEventListener('input',()=>{state.q=$('#search').value;state.page=1;shown=24;render();clearTimeout(searchTimer);searchTimer=setTimeout(persist,300);});

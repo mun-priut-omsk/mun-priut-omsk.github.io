@@ -42,3 +42,17 @@ assert(!M.search(unnamed,'черная S419')); // ordinary named-only rule reta
 assert(M.matches(mixed,{...base,sex:'',ages:[],sizes:[]}));
 const url=M.write('https://example.org/',base);assert.equal(M.read(url).q,'черная');
 console.log('PASS: all dictionary forms; exact color words; compound AND; color+name/ID/description; legacy/empty; tabs and URL');
+
+// Explicit short color queries do not turn full dog names into color tokens.
+for(const [query,color] of [['рыж','рыжий'],['черн','чёрный'],['чёрн','чёрный'],['бел','белый'],['ЧЕРН','чёрный']]){
+ assert(M.search(dog([color]),query),query);
+ assert(!M.search(dog([]),query),query);
+ assert(M.search(dog([color]),query+' Лада'),query);
+ assert(!M.search(dog([color],{name:'Другая'}),query+' Лада'),query);
+ assert(!M.search(dog([]),query+' Лада'),query);
+}
+assert(M.search(mixed,'черн бел'));
+assert(!M.search(dog(['чёрный']),'черн бел'));
+for(const name of ['Рыжик','Белка','Черника'])assert(M.search(dog([],{name}),name));
+assert(M.search(dog([]),'Лад'));
+console.log('PASS: short colors, case/e-yo, compound AND, mixed name queries and ordinary name search');

@@ -122,7 +122,6 @@
  matchMedia('(max-width:900px)').addEventListener('change',e=>{if(!e.matches&&$('#filters-dialog').open)closeFilters();});
  function setPhoto(){
   const p=current.photos[index],img=$('#detail-photo');img.src=imageURL(p.full);img.alt=current.name+' — фото '+(index+1);$('#photo-counter').textContent=(index+1)+' / '+current.photos.length;
-  const download=$('#download-photo');download.href=img.src;download.download=current.name.replace(/[\\/:*?"<>|]/g,'_')+'_'+(index+1)+'.webp';
   $('#previous-photo').hidden=$('#next-photo').hidden=current.photos.length<2;
   document.querySelectorAll('.thumbnail').forEach((n,i)=>{n.classList.toggle('active',i===index);n.setAttribute('aria-pressed',String(i===index));});
  }
@@ -152,6 +151,15 @@
  const step=delta=>{if(current){index=(index+delta+current.photos.length)%current.photos.length;setPhoto();}};$('#previous-photo').addEventListener('click',()=>step(-1));$('#next-photo').addEventListener('click',()=>step(1));
  enablePhotoSwipe($('.gallery-stage'),step);
  $('#dog-dialog').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}});
+ let downloadingPhoto=false;
+ $('#download-photo').addEventListener('click',async()=>{
+  if(!current||downloadingPhoto)return;
+  const src=imageURL(current.photos[index].full),filename=current.name.replace(/[\\/:*?"<>|]/g,'_')+'_'+(index+1)+'.jpg',button=$('#download-photo');
+  downloadingPhoto=true;button.disabled=true;button.textContent='Подготовка JPEG…';$('#copy-status').textContent='';
+  try{await PhotoDownload.save(src,filename);}
+  catch{$('#copy-status').textContent='Не удалось скачать фото. Попробуйте ещё раз.';}
+  finally{downloadingPhoto=false;button.disabled=false;button.textContent='Скачать фото ↗';}
+ });
  $('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#copy-status').textContent='Ссылка скопирована — можно отправить её друзьям.';}catch{$('#copy-status').textContent='Скопируйте ссылку из адресной строки браузера.';}});
  $('#search').addEventListener('input',()=>{state.q=$('#search').value;state.page=1;shown=24;render();clearTimeout(searchTimer);searchTimer=setTimeout(persist,300);});
  $('#sort').addEventListener('change',()=>{state.sort=$('#sort').value;apply();});

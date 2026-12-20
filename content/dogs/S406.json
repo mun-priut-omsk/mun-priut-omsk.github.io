@@ -6,8 +6,7 @@
   "tag_colors": [],
   "status": "unknown",
   "photos": [
-    "/media/S406/p06851.webp",
-    "/media/S406/p06852.webp",
+    "/media/library/0af280e88282bf172d8dfde03acd4450337de19cf4083c47aab20d7f8ba14c6e.webp",
     "/media/library/f27c64d4e275b980355f5b2a09a88c22868ce5da33607453d30dc645a2bc8016.webp",
     "/media/library/e5ed0878804d58b85749b68af778fa56547f6b78d0ed41bda0abb82236fd6c67.webp",
     "/media/library/73f2eecae0dbdf7a3573493389cd38e0dd85aae94b9ec71128ef562b467ea179.webp",
@@ -20,7 +19,6 @@
     "/media/library/bd94f23a5baf7f92e4641f8f63c6057a15e69a381946fca0b4ecff4f3df2939d.webp",
     "/media/library/b3dce1079b8d6af91d9ec288018156360e1c43ee208b7de24cc949b9f6f4523e.webp",
     "/media/library/23b09079f9b850280085528be22751d0bffab698264bab761221c8914f05c706.webp",
-    "/media/library/b557b51795662e5d80719ba4370680990468c45c46dc8b6a3cf09f8ce1e84647.webp",
     "/media/library/3b717880c952faf8f19fe68c517bfcac4dc9629a10ca8d6d68eacee17272366d.webp",
     "/media/library/7472c3a4f999b880f72ed9045e8c7cb5aa41787d281370284e2d447d83fde6e9.webp",
     "/media/library/7656e377c6b245856fc3b1a4de5843a41b039c80dbf66ea9b32778013c364f15.webp",
@@ -29,7 +27,6 @@
     "/media/library/ae83465a2d98bdc55bb128d930ed86c51a8edf63e5ecf73c495236b89892294e.webp",
     "/media/library/049eddd69d1bd118c82a3919fede1b422b4d8124751088551ebfa2a66a4cc9c7.webp",
     "/media/library/b6c3fe29253e232e5017f11909b2a10fe4285c4f9b0935ebc4e47083559bdb3f.webp",
-    "/media/library/0af280e88282bf172d8dfde03acd4450337de19cf4083c47aab20d7f8ba14c6e.webp",
     "/media/library/f76478ea4e6518a81fae474132ea3644056a0430a39b06177d0dbc72abfffeb3.webp",
     "/media/library/c9cd47783f3212be2bbbe9aa9972ae9a5bbd4f8bab88ad96d26798a43102c91f.webp",
     "/media/library/ef4a0cfa4e0e291923232af8c2f69577f17818599cedcd59d776ad8c12425a51.webp",
@@ -38,9 +35,10 @@
   "character_description": "",
   "sex": "male",
   "age": "4 года",
-  "size": "medium",
+  "size": "small",
   "special_features": "",
   "search_coat_colors": [
     "чёрный"
-  ]
+  ],
+  "short_info": ""
 }

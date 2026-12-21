@@ -1,0 +1,29 @@
+{
+  "id": "S471",
+  "name": "Глаша",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Рыжая короткошёрстная собака с тёмным, чёрно-серым участком на спине и боках, белой грудью и белыми кончиками лап. Морда вытянутая, по бокам и под нижней челюстью светлая, нос чёрный. Уши треугольные висячие. Телосложение стройное, лапы относительно длинные; хвост покрыт короткой шерстью и на снимках приподнят.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий"
+  ],
+  "photos": [
+    "/media/library/70d185916a62af59c313ed1bb5223423fcfb75f901aed29b1f3e3aa1b8fa5bd7.webp",
+    "/media/library/a885fb552397e4f9c9d64c220823ef375c4c15cb9746c9f751e76edccde1ba84.webp",
+    "/media/library/e33830ea8956e78dc66ad405e437ad50a2c0bd4d47954fb014cda5563943e992.webp",
+    "/media/library/258618c55f8bd506256c277c61b41cf17753bb3d95df376e7d3bc0380323840e.webp",
+    "/media/library/dde1cdd8fa820759a6ac4b594e323e02f06ec0ee3ae21b7b2134c2554861bf17.webp",
+    "/media/library/e6946f0b0eb4b48e5e63d26226b376920bc126790e63cd8f4f51c290bdffdbbc.webp",
+    "/media/library/cd5eced15db990bd67b548cbfad2570bc60bb13dc27da99919fd5b541c0ab38d.webp",
+    "/media/library/8fa8e1341bd61b7604deabb1ae0a958e68a0903d05e3f8446b80c861def7fa8e.webp",
+    "/media/library/16b3aa42ef64d6cf4a860e6b81c62c7e950aa417b353f09e68b308df72f7a62b.webp"
+  ]
+}

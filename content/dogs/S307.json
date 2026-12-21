@@ -1,6 +1,6 @@
 {
   "id": "S307",
-  "name": "Собака S307",
+  "name": "Бобер",
   "description": "Светлая кремовая длинношёрстная собака с небольшими висячими ушами, вытянутой мордой, чёрным носом и пушистым хвостом. Бирка на фотографиях не различима; цвет и номер определить не удалось.",
   "tag_number": "",
   "tag_colors": [],
@@ -14,7 +14,14 @@
     "/media/S307/p03653.webp",
     "/media/S307/p03654.webp",
     "/media/S307/p03660.webp",
-    "/media/S307/p03661.webp"
+    "/media/S307/p03661.webp",
+    "/media/library/ead4ff3271fb4e37c1eed734f15d514030ad97abfa174d2c3b37351a3be02a92.webp",
+    "/media/library/987c1c0826dc86321ab00b8a0b143ad67dae61cf6335db73326085e982ab19a2.webp",
+    "/media/library/61813868eec3eaea2b8a98c0060e9a4a0591628929a245d5994fbe39109df69d.webp",
+    "/media/library/737320c5c7fd902f6b18b1b1d3bdfc0297ad0e3105b3e789eb281aff9b338bff.webp",
+    "/media/library/65ae955cd8625dc8cf39367b9757285cc4bc0e2967d09c83d453bc8c0214eb01.webp",
+    "/media/library/7a6cb9e30fcb02724fbf85c2a60d29e73f963ff008ac3b457bf27f2a8437e7ca.webp",
+    "/media/library/fdf9d1d87481f65e3080864a183b36e5efdb8111c0ee3a4c2f55b5fa5bfa8f0d.webp"
   ],
   "character_description": "",
   "sex": "unknown",

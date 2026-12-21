@@ -1,6 +1,6 @@
 {
   "id": "S212",
-  "name": "Собака S212",
+  "name": "Дед с лучистым взглядом",
   "description": "Чёрная спина, рыжеватая голова и светлые ноги, густая шерсть, небольшие полувисячие уши. Бирка: синяя; №3347.",
   "tag_number": "3347",
   "tag_colors": [
@@ -23,7 +23,11 @@
     "/media/library/4d8febd59b7e7f75eacd8639d4f612acdddc27aada92682b84b1de243ce7e457.webp",
     "/media/library/f0b9ff5b346c1f1d71fb81b81b72d486a0f08b1969246e2f106898531b7b14e1.webp",
     "/media/library/339210393f0ec1d723225fbbbb8f18a4199c736d026021b85e790ac99b1586ad.webp",
-    "/media/library/8046cc80ca22055ce0baf56716e1bc304d2c66143f5c22911865b925f9122528.webp"
+    "/media/library/8046cc80ca22055ce0baf56716e1bc304d2c66143f5c22911865b925f9122528.webp",
+    "/media/library/cf771c9cc66772cb067d59e8a90372e83ebfc93cae5fe82b0ed1c7e6a81c35fc.webp",
+    "/media/library/99f087872d92782bf8c8ad692de607d41323c49d549572d57265bfe0f592296e.webp",
+    "/media/library/5043315128763472fbcce0e51a4f02d4717a24c12997f1526f5c72c95e994d87.webp",
+    "/media/library/c16d5f0014621508ff9ae922d33dd31b8aa9a2c3e41f224b1f13001d9a5d8161.webp"
   ],
   "character_description": "",
   "sex": "unknown",

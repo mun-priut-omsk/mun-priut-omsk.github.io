@@ -1,0 +1,24 @@
+{
+  "id": "S475",
+  "name": "Собака S475",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Палевая собака с короткой густой шерстью и тёмной серо-чёрной маской на морде. Грудь и нижние части лап светлее корпуса. Морда широкая, слегка укороченная, нос чёрный, глаза тёмно-карие. Уши небольшие треугольные висячие, с более тёмными краями. Телосложение крепкое, грудь широкая; хвост густой, пушистый и закручен над спиной.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "палевый"
+  ],
+  "photos": [
+    "/media/library/740c74910a0c223ff1cf6438a2dc3875bd11b22dcacfb1f9a4893e0884107fbd.webp",
+    "/media/library/3404cd807ca7d92b3ce9eebc11d87193baa2b3061b882ac3eff162a58af3bf84.webp",
+    "/media/library/6b82887b7ee46dadbf65cffb01948168318f11bbe53f23fb237221f84e4668de.webp",
+    "/media/library/5daa66af84b195a8b7661549c027180da25b778316eee1d038aff7b383f77c3e.webp",
+    "/media/library/34e3730b296693d2f0daed56292e6dc1e18985326aa5901b029ad06743906f90.webp"
+  ]
+}

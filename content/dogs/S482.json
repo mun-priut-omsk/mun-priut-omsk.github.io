@@ -1,0 +1,23 @@
+{
+  "id": "S482",
+  "name": "Собака S482",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Чёрная собака с рыже-палевыми нижними частями лап и небольшими более светлыми участками на морде. Шерсть густая, средней длины, на шее и хвосте длиннее. Голова широкая, нос чёрный, глаза тёмные. Уши небольшие треугольные висячие. Хвост пушистый, на снимках опущен; корпус вытянутый.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ],
+  "photos": [
+    "/media/library/9911fb8af2e904ca499617f9e44513a2010761b27e2f0c7da05cc1d18cd3a5ac.webp",
+    "/media/library/bff2922dc7c538dff252b911ee7dca4cb2d14d57de324cb4afb801014187f9c3.webp"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "S476",
+  "name": "Собака S476",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Белая короткошёрстная собака с крупными чёрными участками на голове и ушах, узкой белой полосой на переносице и белой мордой с тёмным крапом. Нос чёрный, глаза тёмные. Уши треугольные висячие. Корпус крепкий, грудь широкая, лапы преимущественно белые. На боку у задней лапы заметен небольшой тёмный участок.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный",
+    "белый"
+  ],
+  "photos": [
+    "/media/library/1c622fa878454c38f095abe3a13255f62f5820843aa95ee7343968c557fd0ac9.webp",
+    "/media/library/de8a3f70088a72935c226a8aa0eb0f67df1b35c7d3befa55e2d517dacf967fc2.webp",
+    "/media/library/41f37bb468b2108eef440defbfa5d0774aa672f04af950dafe195a851471c7f8.webp",
+    "/media/library/70923c00ad57339c28043f7f85a60d8ad8c946d1b94e9b2be52398d7af3c72f6.webp"
+  ]
+}

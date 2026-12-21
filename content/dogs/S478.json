@@ -1,0 +1,27 @@
+{
+  "id": "S478",
+  "name": "Собака S478",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Внешнее сходство: немецкая овчарка. Чёрные спина и бока, рыже-палевые голова, грудь и ноги. Шерсть густая, на шее и хвосте длиннее. Морда вытянутая с тёмной маской, нос чёрный, глаза карие. Уши треугольные полустоячие, кончики на части снимков наклонены в стороны. Телосложение крепкое, хвост длинный и пушистый.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный",
+    "рыжий",
+    "чёрно-подпалый"
+  ],
+  "photos": [
+    "/media/library/b06612c877f430f96966a31dcbb43e6861f564bac86c98cfbe0f03c9fc85a91c.webp",
+    "/media/library/9989aacfbb54f4db744e146acdacd77e1db60ddddc606bb0723ba75ab5c621ab.webp",
+    "/media/library/e8ffda5eeba29bdab27966c8955001946d9b9dc87fb1db855d69da8efbfadbbb.webp",
+    "/media/library/15e5657332a990094035dbcefbc8366268cc706b1bbf9e26279c79b164968861.webp",
+    "/media/library/b89e0444191454e0e3a8a5d1481618f612cfe4db58be47b86728580d40eccb89.webp",
+    "/media/library/7edb57c921f17421f499b4c11f47f5c2a0cf43fdf1c837fde38038350d0e411f.webp"
+  ]
+}

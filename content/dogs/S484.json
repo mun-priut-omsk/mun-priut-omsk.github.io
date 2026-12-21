@@ -1,0 +1,26 @@
+{
+  "id": "S484",
+  "name": "Собака S484",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Рыже-палевая собака с тёмной спиной, широкой белой грудью, светлой нижней частью морды и светлыми участками на лапах. Шерсть густая, средней длины, на шее образует воротник. Морда широкая, вокруг носа тёмная шерсть, нос чёрный, глаза карие. Уши треугольные полувисячие, направлены в стороны. Корпус вытянутый, лапы светло-палевые с белыми отметинами.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный",
+    "белый",
+    "рыжий",
+    "трёхцветный"
+  ],
+  "photos": [
+    "/media/library/b524f78c830b9075924adc1b852e28bc682b3eeea508a32e384fd3019f9e2403.webp",
+    "/media/library/327266ff01749bd86c3e3d9fe38b7a14e9899d0186c007e10898dee8dd3e2231.webp",
+    "/media/library/cb91fd38b6e4c24d90bd5d8d24ff5af97315fafb9bdb2c9cff49dfd127b5c78c.webp",
+    "/media/library/4aafa2cc56eb2e782896b21623d1c664b518c219eb100a99e776bdf2fdfba123.webp"
+  ]
+}

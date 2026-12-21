@@ -1,0 +1,23 @@
+{
+  "id": "S481",
+  "name": "Собака S481",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Рыже-палевая собака с густой короткой шерстью, более светлыми щеками, подбородком и грудью. Голова широкая, морда слегка вытянутая, нос чёрный, глаза карие. Уши небольшие полувисячие, отведены в стороны. Передние лапы рыже-палевые, грудь широкая.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "рыжий"
+  ],
+  "photos": [
+    "/media/library/ea0847298753d6ea1daa798ad3b9326159c9442a042f8c395ba9f71e80551b9a.webp",
+    "/media/library/e0fe266a8bc5c367c333da2da59bf98a1d2cb41d7b36f8cc7da625d9e295e04e.webp",
+    "/media/library/d417c60ac5e048187a076e3d76af79e06a8b7026b10eede6b49a6e72018cc71e.webp",
+    "/media/library/ec8e8ce1a97e9189ce5294d382b7cce8ac2ef1af64da33b31a78d3bda855af76.webp"
+  ]
+}

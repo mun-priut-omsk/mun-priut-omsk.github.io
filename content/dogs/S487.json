@@ -1,0 +1,23 @@
+{
+  "id": "S487",
+  "name": "Собака S487",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Внешнее сходство: сибирский хаски. Бело-коричневая собака с крупными коричневыми участками на спине, боках и голове, белой мордой и широкой белой полосой на лбу. Шея, грудь и лапы белые. Шерсть густая, средней длины. Уши стоячие треугольные, морда клиновидная, нос чёрный, глаза тёмные. Хвост пышный, закручен над спиной.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "белый",
+    "коричневый"
+  ],
+  "photos": [
+    "/media/library/b93c32f07ae43dbbce24a6127aef0896512aa2556e3c535bc082a8b1a8c80229.webp",
+    "/media/library/0e50121c9d260f97f877f1825fc5696e24fed1c87eab9062d2b510c53d16a07d.webp",
+    "/media/library/4ffd58dd87e05c7c9d760d83ded94a058f5c49db6d882a8a3c164051420c6072.webp"
+  ]
+}

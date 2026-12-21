@@ -1,0 +1,24 @@
+{
+  "id": "S479",
+  "name": "Собака S479",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Рыже-палевая короткошёрстная собака с тёмной серо-коричневой шерстью на морде, более светлым подбородком и тёмными участками по краям ушей. Морда вытянутая, нос чёрный, глаза карие. Уши треугольные висячие. Передние лапы рыже-палевые. На ухе видна красная метка, номер не различим.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [
+    "красная"
+  ],
+  "search_coat_colors": [
+    "рыжий"
+  ],
+  "photos": [
+    "/media/library/01b2a26fed337d33b707d77e83a47a0926eebb723519c493cc1d6c79f1e4bfdd.webp",
+    "/media/library/54f6dfdd807e8712f196b6db5fc97b03c8f2dcd4b3c8087194d61eca21a51dcb.webp",
+    "/media/library/f1cc6eab83407793d700e6a8a4b2bc168c1d62416b23163a1deb02c1175f8538.webp"
+  ]
+}

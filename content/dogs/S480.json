@@ -1,0 +1,22 @@
+{
+  "id": "S480",
+  "name": "Собака S480",
+  "sex": "unknown",
+  "age": "4 года",
+  "size": "medium",
+  "status": "shelter",
+  "description": "Почти чёрная собака с бурым оттенком шерсти на боках и лапах, светло-серыми шерстинками на морде и светлым подбородком. Шерсть густая, средней длины, на шее и хвосте более пышная. Голова широкая, морда вытянутая, нос чёрный, глаза тёмные. Уши небольшие висячие, хвост приподнят. Корпус плотный, лапы буро-серые.",
+  "character_description": "",
+  "short_info": "",
+  "special_features": "",
+  "tag_number": "",
+  "tag_colors": [],
+  "search_coat_colors": [
+    "чёрный"
+  ],
+  "photos": [
+    "/media/library/2119aa478a77f776d5876149adc135a4a8243a229215bf5144594e9c62337885.webp",
+    "/media/library/26fbbe8f612770578657b178a24408f9b17525cedba939ddb4f3f2c5570ebf6e.webp",
+    "/media/library/24e12590c2f7b746c2df8c2f687cecca79eda371932ccf1bb712c7c0b68eb2c0.webp"
+  ]
+}

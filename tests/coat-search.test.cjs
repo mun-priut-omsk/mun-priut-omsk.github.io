@@ -38,7 +38,7 @@ assert(!M.search(dog(undefined,{description:'Чёрная собака с бел
 const unnamed=dog(['чёрный'],{name:'Собака S419'}),base={...M.read('https://example.org/'),q:'черная',tab:'all'};
 assert(M.matches(unnamed,base));assert(M.matches(unnamed,{...base,tab:'unnamed'}));
 assert(!M.matches(unnamed,{...base,tab:'named'}));
-assert(!M.search(unnamed,'черная S419')); // ordinary named-only rule retained
+assert(M.search(unnamed,'черная S419')); // Card lookup also includes unnamed dogs.
 assert(M.matches(mixed,{...base,sex:'',ages:[],sizes:[]}));
 const url=M.write('https://example.org/',base);assert.equal(M.read(url).q,'черная');
 console.log('PASS: all dictionary forms; exact color words; compound AND; color+name/ID/description; legacy/empty; tabs and URL');

@@ -1,0 +1,30 @@
+'use strict';
+const assert=require('node:assert/strict');
+const M=require('../static/catalog-model.js');
+const dog=(extra={})=>({id:'S487',name:'Собака S487',description:'Стоячие уши',sex:'unknown',age:'4 года',size:'medium',tag_number:'',search_coat_colors:['белый','коричневый'],status:'shelter',...extra});
+for(const q of ['S487','s487','С487','с487','S 487','с 487','487','№487','#487','Карточка S487','карточка № 487','номер карточки S487','S0487','000487']){
+ assert(M.isCardQuery(q),q);assert(M.search(dog(),q),q);
+ assert(!M.search(dog({id:'S4870',name:'Собака S4870'}),q),q);
+}
+assert(!M.search(dog(),'S48'));
+assert(!M.search(dog({id:'S48',name:'Собака S48'}),'S487'));
+assert(!M.search(dog({id:'S48',name:'Пёс S487',description:'S487',tag_number:'487'}),'S487'));
+for(const q of ['S5','S05','5','05'])assert(M.search(dog({id:'S05',name:'Собака S05'}),q),q);
+const alias=dog({previous_ids:['S900','Nlegacy']});
+for(const q of ['S900','900'])assert(M.search(alias,q),q);
+for(const previous_ids of [undefined,null,[]])assert(M.search(dog({previous_ids}),'S487'));
+assert(M.search(dog(),'белая S487'));
+assert(M.search(dog(),'коричневая №487'));assert(M.isCardQuery('белая №487'));
+assert(!M.search(dog(),'чёрная S487'));assert(!M.search(dog(),'белая S488'));
+assert(M.search(dog(),'S487 стоячие'));assert(!M.search(dog(),'S487 висячие'));
+assert(!M.search(dog(),'стоячие'));assert(M.search(dog(),''));
+const named=dog({id:'S419',name:'Лада',tag_number:'1234',description:'Овчарка, стоячие уши',search_coat_colors:['чёрный']});
+for(const q of ['Лада','Лад','123','черн Лада','чёрная S419','419 Лада'])assert(M.search(named,q),q);
+assert(!M.search(named,'487 Лада'));assert(!M.search(named,'белая S419'));
+for(const q of ['Лада','Черника','рыж','овчарка'])assert(!M.isCardQuery(q),q);
+const state={...M.read('https://example.org/'),tab:'all',q:'S487'};
+assert(M.matches(dog(),state));assert(!M.matches(dog(),{...state,sex:'male'}));
+assert(M.matches(dog(),{...state,tab:'unnamed'}));
+assert(!M.matches(dog(),{...state,tab:'home'}));
+const url=M.write('https://example.org/',state);assert.equal(M.read(url).q,'S487');assert.equal(M.read(url).tab,'all');
+console.log('PASS: card numbers/formats, exact IDs, leading zeros, aliases, unnamed dogs, combined queries, legacy name/tag/color search, filters and URL');

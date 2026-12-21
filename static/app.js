@@ -5,7 +5,8 @@
  const nameOrder=new Intl.Collator('ru',{sensitivity:'base',numeric:true});
  const compareByName=(a,b)=>Number(unnamed(a))-Number(unnamed(b))||nameOrder.compare(String(a.name).trim(),String(b.name).trim())||nameOrder.compare(a.id,b.id);
  const M=CatalogModel;
- let state=M.read(location.href),draft=null,searchTimer=null,lockedY=0,restoring=false;
+ const readSearchState=url=>{const selection=M.read(url);if(M.isCardQuery(selection.q))selection.tab='all';return selection;};
+ let state=readSearchState(location.href),draft=null,searchTimer=null,lockedY=0,restoring=false;
  let dogs=[],shown=state.page*24,current=null,index=0,trigger=null,practiceEnabled=false;
  function findDog(id){return dogs.find(d=>d.id===id||(d.previous_ids||[]).includes(id));}
  function imageURL(path){return new URL(path,base).href;}
@@ -116,7 +117,7 @@
  $('#filters-dialog').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=[...$('#filters-dialog').querySelectorAll('button,input')].filter(n=>!n.disabled);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
  $('#filters-dialog').addEventListener('click',e=>{if(e.target===$('#filters-dialog'))closeFilters();});
  $('#desktop-reset').addEventListener('click',resetProfile);$('#clear-profile').addEventListener('click',resetProfile);
- function restore(){clearTimeout(searchTimer);if($('#filters-dialog').open)closeFilters();state=M.read(location.href);shown=state.page*24;render();const id=new URL(location.href).searchParams.get('dog');if(current&&!id){restoring=true;$('#dog-dialog').close();}if(id){const d=findDog(id);if(d)openDog(d,null);}}
+ function restore(){clearTimeout(searchTimer);if($('#filters-dialog').open)closeFilters();state=readSearchState(location.href);shown=state.page*24;render();const id=new URL(location.href).searchParams.get('dog');if(current&&!id){restoring=true;$('#dog-dialog').close();}if(id){const d=findDog(id);if(d)openDog(d,null);}}
  window.addEventListener('popstate',restore);
  const headerObserver=new ResizeObserver(()=>{const header=$('.site-header'),fixed=['sticky','fixed'].includes(getComputedStyle(header).position);document.documentElement.style.setProperty('--catalog-top',(fixed?header.offsetHeight+12:12)+'px');});headerObserver.observe($('.site-header'));
  matchMedia('(max-width:900px)').addEventListener('change',e=>{if(!e.matches&&$('#filters-dialog').open)closeFilters();});
@@ -161,7 +162,7 @@
   finally{downloadingPhoto=false;button.disabled=false;button.textContent='Скачать фото ↗';}
  });
  $('#copy-link').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('#copy-status').textContent='Ссылка скопирована — можно отправить её друзьям.';}catch{$('#copy-status').textContent='Скопируйте ссылку из адресной строки браузера.';}});
- $('#search').addEventListener('input',()=>{state.q=$('#search').value;state.page=1;shown=24;render();clearTimeout(searchTimer);searchTimer=setTimeout(persist,300);});
+ $('#search').addEventListener('input',()=>{state.q=$('#search').value;if(M.isCardQuery(state.q))state.tab='all';state.page=1;shown=24;render();clearTimeout(searchTimer);searchTimer=setTimeout(persist,300);});
  $('#sort').addEventListener('change',()=>{state.sort=$('#sort').value;apply();});
  $('#load-more').addEventListener('click',()=>{const previous=shown;state.page++;shown=state.page*24;persist();render();const firstNew=$('#dog-grid').children[previous]?.querySelector('button');firstNew?.focus({preventScroll:true});});
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.filter;apply();}));
@@ -170,7 +171,7 @@
  function mergePractice(){if(!practiceEnabled)return;try{const overrides=JSON.parse(localStorage.getItem(practiceKey)||'{}');dogs=dogs.map(d=>({...d,...overrides[d.id]}));$('#practice-banner').hidden=!Object.keys(overrides).length;}catch{}}
  window.addEventListener('storage',e=>{if(e.key===practiceKey)location.reload();});
  fetch(new URL('data/dogs.json',base),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(data=>{
-  M.configureCoatDictionary(data.coat_dictionary||[]);dogs=data.dogs;practiceEnabled=data.practice_enabled;mergePractice();if($('#practice-link')) $('#practice-link').hidden=!practiceEnabled;
+  M.configureCoatDictionary(data.coat_dictionary||[]);if(M.isCardQuery(state.q))state.tab='all';dogs=data.dogs;practiceEnabled=data.practice_enabled;mergePractice();if($('#practice-link')) $('#practice-link').hidden=!practiceEnabled;
   render();const id=new URL(location.href).searchParams.get('dog');if(id){const d=findDog(id);if(d)openDog(d,null);}
  }).catch(error=>{$('#load-error').hidden=false;$('#result-count').textContent='Каталог недоступен';console.error('Catalog loading failed',error);});
 })();

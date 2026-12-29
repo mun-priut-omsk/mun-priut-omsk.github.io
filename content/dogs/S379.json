@@ -6,7 +6,7 @@
   "tag_colors": [
     "оранжевая"
   ],
-  "status": "unknown",
+  "status": "home",
   "photos": [
     "/media/S379/p03021.webp",
     "/media/S379/p05779.webp",
@@ -37,5 +37,6 @@
   "search_coat_colors": [
     "чёрный"
   ],
-  "short_info": "Сладкая девочка с золотым характером"
+  "short_info": "Сладкая девочка с золотым характером",
+  "special_features": ""
 }
